@@ -100,7 +100,7 @@ function docBang(rows){
   for(const r of rows){
     if(r.some(laCotMa)){dau=r.map(chuan);continue}
     const co=r.filter(x=>x.trim());
-    if(co.length==1&&tenMuc(co[0])){muc=tenMuc(co[0]);dau=null;continue}
+      if(co.length==1&&tenMuc(co[0])){muc=tenMuc(co[0]);continue}
     if(!dau)continue;
     const vt=(...n)=>dau.findIndex(h=>n.some(x=>h.startsWith(x)));
     const lay=(...n)=>(r[vt(...n)]||"").trim();
