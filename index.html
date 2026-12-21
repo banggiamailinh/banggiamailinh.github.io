@@ -112,7 +112,7 @@ function docBang(rows){
       if(!v||!h||laCotMa(h)||/^(stt|mục|tên|kích cỡ|đường kính|giá|link ảnh|hình ảnh|trạng thái|phân loại)/.test(h))return;
       const nhan=h=="thuộc tính"?"":h[0].toUpperCase()+h.slice(1)+": ";
       (/^(ghi chú|công dụng|quy cách)/.test(h)?dai:ngan).push(nhan+v)});
-    kq.push({ma,muc:lay("mục")||muc,ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ"),
+       kq.push({ma,muc:tenMuc(lay("mục"))||lay("mục")||muc,ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ"),
       tt:ngan.join("\n"),them:dai.join("\n"),anh:lay("link ảnh")||"anh/"+encodeURIComponent(ma)+".jpg"});
   }
   return kq;
