@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng Giá Sỉ Mai Linh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--nen:#fff6f8;--the:#fff;--hong:#ffd3df;--dam:#b0305c;--mint:#c9f2e3;--chu:#35282d;--vien:#f3dbe2}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--nen:#22191d;--the:#2e2328;--hong:#553040;--dam:#ff9dbb;--mint:#1f4a3d;--chu:#f8ecef;--vien:#4a363e}}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:15px/1.5 'Be Vietnam Pro',sans-serif}
+h1,h2,.ma{font-family:'Baloo 2',sans-serif;line-height:1.2}
+header{background:var(--hong);text-align:center;padding:36px 16px 44px;border-radius:0 0 50% 50%/0 0 28px 28px}
+h1{font-size:clamp(30px,8vw,52px);margin:0;color:var(--dam)}
+.nut{display:inline-block;margin:6px 4px 0;padding:10px 18px;border-radius:99px;background:var(--mint);color:var(--chu);text-decoration:none;font-weight:600}
+nav{position:sticky;top:0;background:var(--nen);padding:10px 12px;z-index:2;border-bottom:1px solid var(--vien)}
+input{width:100%;max-width:420px;display:block;margin:0 auto 8px;padding:11px 16px;border:2px solid var(--hong);border-radius:99px;background:var(--the);color:var(--chu);font:inherit}
+#loc{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:auto}
+button{font:inherit;cursor:pointer;color:var(--chu)}
+#loc button{white-space:nowrap;border:1px solid var(--vien);background:var(--the);border-radius:99px;padding:7px 14px}
+#loc button[aria-pressed=true]{background:var(--mint);font-weight:600}
+main{max-width:1100px;margin:auto;padding:0 12px 32px}
+h2{color:var(--dam);margin:26px 0 10px}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.sp{background:var(--the);border:1px solid var(--vien);border-radius:14px;overflow:hidden;overflow-wrap:anywhere}
+.sp>div{padding:8px 10px 12px}
+.anh{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;background:#fff;border:0;padding:8px;color:#777}
+.anh img{width:100%;height:100%;object-fit:contain}
+.ma{font-size:26px;font-weight:800;color:var(--dam)}
+.gia{font-weight:600;font-size:17px;background:var(--mint);border-radius:8px;padding:2px 8px;margin-top:6px;display:inline-block}
+.cuon{overflow-x:auto;background:var(--the);border-radius:14px;border:1px solid var(--vien)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:8px;border-bottom:1px solid var(--vien);text-align:left}
+th{background:var(--mint)}td .anh{width:60px;padding:3px;font-size:11px}
+dialog{border:0;border-radius:16px;padding:0;width:min(94vw,520px);background:var(--the);color:var(--chu)}
+dialog>div{padding:12px 16px 18px}dialog::backdrop{background:#0008}
+footer{background:var(--hong);padding:24px 16px;text-align:center}
+footer ul{list-style:none;padding:0}
+#bao{text-align:center;padding:30px 0}
+.sp div,dialog p,td{white-space:pre-line}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bảng Giá Sỉ Mai Linh</h1>
+  <p>Mũi khoan, đá cắt, lưỡi cắt, đá mài. Giao hàng toàn quốc.</p>
+  <div class="lienhe"></div>
+</header>
+<nav>
+  <input id="tim" type="search" placeholder="Tìm theo mã, ví dụ A29" aria-label="Tìm theo mã">
+  <div id="loc"></div>
+</nav>
+<main><p id="bao">Đang tải bảng giá…</p><div id="ds"></div></main>
+<footer>
+  <h2>Liên hệ đặt hàng</h2>
+  <div class="lienhe"></div>
+  <p id="dc"></p>
+  <h2>Chính sách sỉ</h2>
+  <ul id="cs"></ul>
+</footer>
+<dialog id="ct"></dialog>
+<script src="cai-dat.js"></script>
+<script>
+const MUC=["Mũi Khoan","Đá Cắt Kim Loại","Lưỡi Cắt Gạch","Lưỡi Cắt Tường","Lưỡi Cắt Gỗ","Đá Mài"];
+const $=s=>document.querySelector(s);
+const chuan=s=>(s||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+let sp=[],chon="";
+
+document.querySelectorAll(".lienhe").forEach(o=>{
+  const a=el("a","nut","Gọi "+CAI_DAT.hotline);a.href="tel:"+CAI_DAT.hotline.replace(/[^\d+]/g,"");
+  const z=el("a","nut","Nhắn Zalo");z.href="https://zalo.me/"+CAI_DAT.zalo.replace(/\D/g,"");
+  o.append(a,z);
+});
+$("#dc").textContent="Địa chỉ: "+CAI_DAT.diaChi;
+CAI_DAT.chinhSachSi.forEach(t=>$("#cs").append(el("li","",t)));
+
+function docCSV(t){
+  const rows=[];let r=[],o="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){o+='"';i++}else q=false}else o+=c}
+    else if(c=='"')q=true;
+    else if(c==","){r.push(o);o=""}
+    else if(c=="\n"){r.push(o);rows.push(r);r=[];o=""}
+    else if(c!="\r")o+=c}
+  r.push(o);rows.push(r);return rows;
+}
+function cacLink(u){
+  if(u.includes("/d/e/"))return [u.replace(/\/pubhtml.*$/,"/pub?output=csv")];
+  const id=(u.match(/\/d\/([\w-]+)/)||[])[1];
+  if(!id)return [];
+  const g=(u.match(/gid=(\d+)/)||[])[1]||"0", goc="https://docs.google.com/spreadsheets/d/"+id;
+  return [goc+"/export?format=csv&gid="+g, goc+"/gviz/tq?tqx=out:csv&headers=0&gid="+g];
+}
+const tenMuc=t=>{const c=chuan(t);return c.includes("khoan")?MUC[0]:c.includes("mài")?MUC[5]:c.includes("gạch")?MUC[2]:c.includes("tường")?MUC[3]:c.includes("gỗ")?MUC[4]:c.includes("kim loại")?MUC[1]:""};
+const laCotMa=x=>["mã","mã hàng"].includes(chuan(x));
+function docBang(rows){
+  let muc="",dau=null,cotTT=-1;const kq=[];
+  rows.forEach(r=>{const i=r.findIndex(x=>chuan(x)=="trạng thái");if(i>=0&&r.some(laCotMa))cotTT=i});
+  for(const r of rows){
+    if(r.some(laCotMa)){dau=r.map(chuan);continue}
+    const co=r.filter(x=>x.trim());
+    if(co.length==1&&tenMuc(co[0])){muc=tenMuc(co[0]);dau=null;continue}
+    if(!dau)continue;
+    const vt=(...n)=>dau.findIndex(h=>n.some(x=>h.startsWith(x)));
+    const lay=(...n)=>(r[vt(...n)]||"").trim();
+    const ma=(r[dau.findIndex(laCotMa)]||"").trim();
+    const st=dau.indexOf("trạng thái");
+    if(!ma||chuan(r[st>=0?st:cotTT])!="chốt")continue;
+    const ngan=[],dai=[];
+    dau.forEach((h,i)=>{const v=(r[i]||"").trim();
+      if(!v||!h||laCotMa(h)||/^(stt|mục|tên|kích cỡ|đường kính|giá|link ảnh|hình ảnh|trạng thái|phân loại)/.test(h))return;
+      const nhan=h=="thuộc tính"?"":h[0].toUpperCase()+h.slice(1)+": ";
+      (/^(ghi chú|công dụng|quy cách)/.test(h)?dai:ngan).push(nhan+v)});
+    kq.push({ma,muc:lay("mục")||muc,ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ"),
+      tt:ngan.join("\n"),them:dai.join("\n"),anh:lay("link ảnh")||"anh/"+encodeURIComponent(ma)+".jpg"});
+  }
+  return kq;
+}
+async function tai(){
+  for(const u of cacLink(CAI_DAT.linkTrangTinh)){
+    try{
+      const res=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
+      if(!res.ok)continue;
+      const rows=docCSV(await res.text());
+      if(!rows.some(r=>r.some(laCotMa)))continue;
+      sp=docBang(rows);veLoc();ve();return;
+    }catch(e){}
+  }
+  $("#bao").textContent="Chưa đọc được bảng giá. Kiểm tra link và quyền chia sẻ của trang tính.";
+}
+const gia=g=>/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(g)?Number(g.replace(/[.,]/g,"")).toLocaleString("vi-VN")+"đ":g||"Liên hệ";
+function linkAnh(u){
+  const m=u.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/);
+  return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w900":u;
+}
+function oAnh(p){
+  const b=el("button","anh");b.setAttribute("aria-label","Xem chi tiết "+p.ma);
+  if(p.anh){const i=el("img");i.loading="lazy";i.alt=p.ma;i.src=linkAnh(p.anh);
+    i.onerror=()=>i.replaceWith("Lỗi ảnh");b.append(i)}
+  else b.textContent="Chưa có ảnh";
+  b.onclick=()=>xem(p);return b;
+}
+function xem(p){
+  const d=$("#ct"),o=el("div"),dong=el("button","nut","Đóng"),anh=oAnh(p);
+  anh.onclick=null;dong.onclick=()=>d.close();
+  o.append(el("div","ma",p.ma),el("p","",p.ten),el("p","","Kích cỡ: "+p.co),el("p","","Thuộc tính: "+p.tt),el("p","",p.them),el("div","gia",gia(p.gia)),el("br"),dong);
+  d.replaceChildren(anh,o);d.showModal();
+}
+function the(p){
+  const a=el("article","sp"),o=el("div");
+  o.append(el("div","ma",p.ma),el("div","",p.ten),el("div","",p.co),el("div","",p.tt),el("div","gia",gia(p.gia)));
+  a.append(oAnh(p),o);return a;
+}
+function bang(list){
+  const w=el("div","cuon"),t=el("table"),h=t.insertRow();
+  ["Ảnh","Mã","Tên sản phẩm","Kích cỡ","Thuộc tính","Giá sỉ"].forEach(x=>h.append(el("th","",x)));
+  list.forEach(p=>{const r=t.insertRow();r.insertCell().append(oAnh(p));
+    r.insertCell().append(el("span","ma",p.ma));
+    [p.ten,p.co,p.tt,gia(p.gia)].forEach(x=>r.insertCell().textContent=x)});
+  w.append(t);return w;
+}
+const dsMuc=()=>{const m=[...MUC];sp.forEach(p=>{if(!m.some(x=>chuan(x)==chuan(p.muc)))m.push(p.muc)});return m};
+function veLoc(){
+  $("#loc").replaceChildren(...["",...dsMuc().filter(Boolean)].map(m=>{
+    const b=el("button","",m||"Tất cả");b.setAttribute("aria-pressed",m==chon);
+    b.onclick=()=>{chon=m;veLoc();ve()};return b}));
+}
+function ve(){
+  const q=chuan($("#tim").value),ds=$("#ds");ds.replaceChildren();
+  dsMuc().forEach(m=>{
+    if(chon&&chon!=m)return;
+    const l=sp.filter(p=>chuan(p.muc)==chuan(m)&&chuan(p.ma).includes(q));
+    if(!l.length)return;
+    let khoi;
+    if(chuan(m)==chuan("Mũi Khoan"))khoi=bang(l);
+    else{khoi=el("div","luoi");khoi.append(...l.map(the))}
+    ds.append(el("h2","",m||"Khác"),khoi);
+  });
+  $("#bao").textContent=ds.children.length?"":"Không có sản phẩm phù hợp.";
+}
+$("#tim").oninput=ve;
+tai();
+</script>
+</body>
+</html>
