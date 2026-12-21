@@ -118,15 +118,19 @@ function docBang(rows){
   return kq;
 }
 async function tai(){
-  for(const u of cacLink(CAI_DAT.linkTrangTinh)){
-    try{
-      const res=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
-      if(!res.ok)continue;
-      const rows=docCSV(await res.text());
-      if(!rows.some(r=>r.some(laCotMa)))continue;
-      sp=docBang(rows);veLoc();ve();return;
-    }catch(e){}
+  const link2=CAI_DAT.linkTrangTinh.replace(/gid=\d+/,"gid=1005886578");
+  for(const link of [CAI_DAT.linkTrangTinh,link2]){
+    for(const u of cacLink(link)){
+      try{
+        const res=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
+        if(!res.ok)continue;
+        const rows=docCSV(await res.text());
+        if(!rows.some(r=>r.some(laCotMa)))continue;
+               sp=sp.concat(docBang(rows).map(p=>({...p,muc:p.muc||(link===link2?"Mũi Khoan":"")})));break;
+      }catch(e){}
+    }
   }
+  if(sp.length){veLoc();ve();return}
   $("#bao").textContent="Chưa đọc được bảng giá. Kiểm tra link và quyền chia sẻ của trang tính.";
 }
 const gia=g=>/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(g)?Number(g.replace(/[.,]/g,"")).toLocaleString("vi-VN")+"đ":g||"Liên hệ";
