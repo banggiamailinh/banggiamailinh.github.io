@@ -165,28 +165,35 @@ function the(p){
 }
 function bang(list){
   const layTT=(p,ten)=>{const d=p.tt.split("\n").find(x=>x.toLowerCase().startsWith(ten));return d?d.split(":").slice(1).join(":").trim():""};
-  const dau=list.find(p=>p.ten)||list[0];
-  const dongTen=(dau.ten||"Mũi Khoan").split("\n").map(x=>x.trim()).filter(Boolean);
+  const nhom=[];
+  list.forEach(p=>{if(p.ten.trim()||!nhom.length)nhom.push([]);nhom[nhom.length-1].push(p)});
   const w=el("div");
-  const the=el("div","thegioithieu"),tren=el("div","tren"),chu=el("div");
-  const anh=el("img");anh.src="anh/mui-khoan.jpg";anh.alt=dongTen[0];
-  anh.onerror=()=>anh.replaceWith("Chưa có ảnh chung");
-  chu.append(el("h3","",dongTen[0]));
-  const thuongHieu=layTT(dau,"thương hiệu"),dongGoi=layTT(dau,"đóng gói");
-  if(thuongHieu)chu.append(el("div","","Thương hiệu: "+thuongHieu));
-  if(dongGoi)chu.append(el("span","nhan","Đóng gói "+dongGoi));
-  chu.append(el("span","nhan vang","Giá sỉ cố định"));
-  tren.append(anh,chu);the.append(tren);
-  dongTen.slice(1).forEach(t=>the.append(el("div","dongtt",t)));
-  const cuon=el("div","cuon"),t=el("table"),h=t.insertRow();
-  ["STT","Mã","Đường kính","Giá sỉ","Đóng gói"].forEach(x=>h.append(el("th","",x)));
-  list.forEach((p,i)=>{const r=t.insertRow();
-    r.insertCell().textContent=i+1;
-    r.insertCell().append(el("span","ma",p.ma));
-    r.insertCell().textContent=p.co;
-    r.insertCell().textContent=gia(p.gia);
-    r.insertCell().textContent=layTT(p,"đóng gói")});
-  cuon.append(t);w.append(the,cuon);return w;
+  nhom.forEach(g=>{
+    const dau=g[0];
+    const dongTen=(dau.ten||"Mũi Khoan").split("\n").map(x=>x.trim()).filter(Boolean);
+    const the=el("div","thegioithieu"),tren=el("div","tren"),chu=el("div");
+    const anh=el("img");anh.src="anh/"+encodeURIComponent(dau.ma)+".jpg";anh.alt=dongTen[0];
+    anh.onerror=()=>anh.replaceWith("Chưa có ảnh chung");
+    chu.append(el("h3","",dongTen[0]));
+    const thuongHieu=layTT(dau,"thương hiệu"),dongGoi=layTT(dau,"đóng gói");
+    if(thuongHieu)chu.append(el("div","","Thương hiệu: "+thuongHieu));
+    if(dongGoi)chu.append(el("span","nhan","Đóng gói "+dongGoi));
+    chu.append(el("span","nhan vang","Giá sỉ cố định"));
+    tren.append(anh,chu);the.append(tren);
+    dongTen.slice(1).forEach(t=>the.append(el("div","dongtt",t)));
+    const cuon=el("div","cuon"),t=el("table"),h=t.insertRow();
+    ["STT","Mã hàng","Kích cỡ","Giá bán / cái","Đóng gói"].forEach(x=>h.append(el("th","",x)));
+    g.forEach((p,i)=>{const r=t.insertRow();
+      r.insertCell().textContent=i+1;
+      r.insertCell().append(el("span","ma",p.ma));
+      r.insertCell().textContent=p.co;
+      r.insertCell().textContent=gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"");
+      r.insertCell().textContent=layTT(p,"đóng gói")});
+    cuon.append(t);
+    const ghi=el("div","dongtt","Giá sỉ cố định, không đổi theo số lượng – inbox để chốt đơn.");
+    the.append(cuon,ghi);w.append(the);
+  });
+  return w;
 }
 const dsMuc=()=>{const m=[...MUC];sp.forEach(p=>{if(!m.some(x=>chuan(x)==chuan(p.muc)))m.push(p.muc)});return m};
 function veLoc(){
