@@ -4,53 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bảng Giá Sỉ Mai Linh</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--nen:#fff6f8;--the:#fff;--hong:#ffd3df;--dam:#b0305c;--mint:#c9f2e3;--chu:#35282d;--vien:#f3dbe2}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--nen:#22191d;--the:#2e2328;--hong:#553040;--dam:#ff9dbb;--mint:#1f4a3d;--chu:#f8ecef;--vien:#4a363e}}
-*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:15px/1.5 'Be Vietnam Pro',sans-serif}
-h1,h2,.ma{font-family:'Baloo 2',sans-serif;line-height:1.2}
-header{background:var(--hong);text-align:center;padding:36px 16px 44px;border-radius:0 0 50% 50%/0 0 28px 28px}
-h1{font-size:clamp(30px,8vw,52px);margin:0;color:var(--dam)}
-.nut{display:inline-block;margin:6px 4px 0;padding:10px 18px;border-radius:99px;background:var(--mint);color:var(--chu);text-decoration:none;font-weight:600}
-nav{position:sticky;top:0;background:var(--nen);padding:10px 12px;z-index:2;border-bottom:1px solid var(--vien)}
-input{width:100%;max-width:420px;display:block;margin:0 auto 8px;padding:11px 16px;border:2px solid var(--hong);border-radius:99px;background:var(--the);color:var(--chu);font:inherit}
-#loc{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:auto}
-button{font:inherit;cursor:pointer;color:var(--chu)}
-#loc button{white-space:nowrap;border:1px solid var(--vien);background:var(--the);border-radius:99px;padding:7px 14px}
-#loc button[aria-pressed=true]{background:var(--mint);font-weight:600}
+:root{color-scheme:light;--nen:#fff6f8;--the:#fff;--hong:#ffd3df;--hongnhat:#ffeef3;--dam:#b0305c;--mint:#a8e6cf;--mintnhat:#e6f7ef;--chu:#35282d;--vien:#f3dbe2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#ffeef3,#fff6f8 300px,#e6f7ef);color:var(--chu);font:15px/1.5 'Be Vietnam Pro',sans-serif}
+h1,h2,h3,.ma{font-family:'Baloo 2',sans-serif;line-height:1.15}
+header{text-align:center;padding:28px 16px 10px}
+.nho{letter-spacing:3px;font-size:12px;font-weight:700;color:#8a6d77}
+h1{font-size:clamp(40px,9vw,64px);margin:6px 0 0;color:var(--dam)}
+h1 span{display:block;color:#3aa17e}
+.chuyen{margin:10px 0 4px}
+.dam{font-weight:700}
+.nut{display:inline-block;margin:8px 4px 0;padding:10px 18px;border-radius:99px;background:#fff;border:1px solid var(--vien);color:var(--chu);text-decoration:none;font-weight:600;cursor:pointer;font:inherit}
+.nut.hong{background:var(--dam);color:#fff;border-color:var(--dam)}
+nav{position:sticky;top:0;background:#fff6f8ee;padding:10px 12px;z-index:2}
+input{width:100%;max-width:520px;display:block;margin:0 auto 10px;padding:11px 16px;border:2px solid var(--hong);border-radius:99px;background:#fff;color:var(--chu);font:inherit}
+#loc{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:auto}
+#loc button{border:1px solid var(--vien);background:#fff;border-radius:14px;padding:12px;font:inherit;font-weight:600;cursor:pointer;color:var(--chu);text-align:center}
+#loc button[aria-pressed=true]{background:var(--hongnhat);border-color:var(--hong)}
 main{max-width:1100px;margin:auto;padding:0 12px 32px}
-h2{color:var(--dam);margin:26px 0 10px}
-.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.sp{background:var(--the);border:1px solid var(--vien);border-radius:14px;overflow:hidden;overflow-wrap:anywhere}
-.sp>div{padding:8px 10px 12px}
-.anh{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;background:#fff;border:0;padding:8px;color:#777}
+.mucdau{text-align:center;margin:30px 0 14px}
+.mucdau .nho{color:#3aa17e}
+.mucdau h2{font-size:clamp(26px,6vw,40px);color:var(--dam);margin:4px 0;text-transform:uppercase}
+.mucdau p{margin:0;color:#6b565e}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sp{background:#fff;border:1px solid var(--vien);border-radius:18px;overflow:hidden}
+.sp>div{padding:10px 14px 14px;text-align:center}
+.anh{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;background:#fff;border:0;padding:10px;color:#777;cursor:pointer}
 .anh img{width:100%;height:100%;object-fit:contain}
-.ma{font-size:26px;font-weight:800;color:var(--dam)}
-.gia{font-weight:600;font-size:17px;background:var(--mint);border-radius:8px;padding:2px 8px;margin-top:6px;display:inline-block}
-.cuon{overflow-x:auto;background:var(--the);border-radius:14px;border:1px solid var(--vien)}
-table{border-collapse:collapse;width:100%;min-width:560px}
-th,td{padding:8px;border-bottom:1px solid var(--vien);text-align:left}
-th{background:var(--mint)}
-dialog{border:0;border-radius:16px;padding:0;width:min(94vw,520px);background:var(--the);color:var(--chu)}
-dialog>div{padding:12px 16px 18px}dialog::backdrop{background:#0008}
-footer{background:var(--hong);padding:24px 16px;text-align:center}
-footer ul{list-style:none;padding:0}
-#bao{text-align:center;padding:30px 0}
-.thegioithieu{background:linear-gradient(180deg,#fff,#e6f7ef);border:1px solid var(--vien);border-radius:18px;padding:16px;margin-bottom:14px;color:#35282d}
+.ma{font-size:28px;font-weight:800;color:var(--dam)}
+.gia{font-weight:700;font-size:18px;color:#3aa17e;margin:6px 0}
+.xemct{width:100%;padding:10px;border:0;border-radius:12px;background:var(--mintnhat);font:inherit;font-weight:700;cursor:pointer;color:var(--chu)}
+.cuon{overflow-x:auto;background:#fff;border-radius:14px;border:1px solid var(--vien)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--vien);text-align:left}
+th{background:var(--mintnhat)}
+.thegioithieu{background:linear-gradient(180deg,#fff,#e6f7ef);border:1px solid var(--vien);border-radius:18px;padding:16px;margin-bottom:14px}
 .thegioithieu .tren{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .thegioithieu img{width:min(320px,100%);aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--vien);border-radius:14px;padding:8px}
-.thegioithieu h3{font-family:'Baloo 2',sans-serif;font-size:clamp(24px,5vw,36px);color:#b0305c;margin:0}
+.thegioithieu h3{font-size:clamp(24px,5vw,36px);color:var(--dam);margin:0}
 .nhan{display:inline-block;background:#fff;border:1px solid var(--vien);border-radius:99px;padding:4px 12px;margin:6px 6px 0 0;font-size:14px}
 .nhan.vang{background:#fff3c9}
 .dongtt{border-top:1px solid var(--vien);padding:10px 2px;margin-top:10px;white-space:pre-line}
-.sp div,dialog p,td{white-space:pre-line}
+dialog{border:0;border-radius:18px;padding:0;width:min(94vw,560px);background:#fff;color:var(--chu)}
+dialog::backdrop{background:#0008}
+dialog .anh{aspect-ratio:16/10}
+dialog>div{padding:6px 18px 18px;text-align:center}
+dialog h3{color:var(--dam);font-size:26px;margin:6px 0}
+.bangct{width:100%;min-width:0;margin:10px 0}
+.bangct td:first-child{font-weight:700;width:42%;background:var(--hongnhat)}
+footer{background:var(--hong);padding:24px 16px;text-align:center}
+footer ul{list-style:none;padding:0}
+#bao{text-align:center;padding:30px 0}
+td{white-space:pre-line}
 </style>
 </head>
 <body>
 <header>
-  <h1>Bảng Giá Sỉ Mai Linh</h1>
-  <p>Mũi khoan, đá cắt, lưỡi cắt, đá mài. Giao hàng toàn quốc.</p>
+  <div class="nho">CATALOG · BẢNG GIÁ SỈ · GIÁ CỐ ĐỊNH</div>
+  <h1>MAI LINH<span>BẢNG GIÁ SỈ</span></h1>
+  <p class="chuyen">Chuyên sỉ - lẻ mũi khoan | Tuyển NPP - Đại lý | Hàng trực tiếp xưởng Trung</p>
+  <p class="dam">Giá sỉ cố định, không đổi theo số lượng – bấm vào ảnh từng mã để xem chi tiết</p>
   <div class="lienhe"></div>
 </header>
 <nav>
@@ -69,13 +83,14 @@ footer ul{list-style:none;padding:0}
 <script src="cai-dat.js"></script>
 <script>
 const MUC=["Mũi Khoan","Đá Cắt Kim Loại","Lưỡi Cắt Gạch","Lưỡi Cắt Tường","Lưỡi Cắt Gỗ","Đá Mài"];
+const NHANMUC=["1. Mũi Khoan","2. Đá Cắt Kim Loại","3. Lưỡi Cắt Gạch – kim cương","4. Lưỡi Cắt Tường","5. Lưỡi Cắt Gỗ","6. Đá Mài"];
 const $=s=>document.querySelector(s);
 const chuan=s=>(s||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 let sp=[],chon="";
-document.querySelectorAll(".lienhe").forEach(o=>{
-  const a=el("a","nut","Gọi "+CAI_DAT.hotline);a.href="tel:"+CAI_DAT.hotline.replace(/[^\d+]/g,"");
-  const z=el("a","nut","Nhắn Zalo");z.href="https://zalo.me/"+CAI_DAT.zalo.replace(/\D/g,"");
+document.querySelectorAll(".lienhe").forEach((o,i)=>{
+  const a=el("a","nut","Hotline/Zalo: "+CAI_DAT.hotline);a.href="tel:"+CAI_DAT.hotline.replace(/[^\d+]/g,"");
+  const z=el("a","nut",i==0?"Giao hàng toàn quốc":"Nhắn Zalo");z.href="https://zalo.me/"+CAI_DAT.zalo.replace(/\D/g,"");
   o.append(a,z);
 });
 $("#dc").textContent="Địa chỉ: "+CAI_DAT.diaChi;
@@ -139,30 +154,42 @@ async function tai(){
   $("#bao").textContent="Chưa đọc được bảng giá. Kiểm tra link và quyền chia sẻ của trang tính.";
 }
 const gia=g=>/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(g)?Number(g.replace(/[.,]/g,"")).toLocaleString("vi-VN")+"đ":g||"Liên hệ";
+const layTT=(p,ten)=>{const d=(p.tt+"\n"+p.them).split("\n").find(x=>chuan(x).startsWith(ten));return d?d.split(":").slice(1).join(":").trim():""};
 function linkAnh(u){
   const m=u.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/);
   return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w900":u;
 }
 function oAnh(p){
   const b=el("button","anh");b.setAttribute("aria-label","Xem chi tiết "+p.ma);
-  if(p.anh){const i=el("img");i.loading="lazy";i.alt=p.ma;i.src=linkAnh(p.anh);
-    i.onerror=()=>i.replaceWith("Lỗi ảnh");b.append(i)}
-  else b.textContent="Chưa có ảnh";
+  const i=el("img");i.loading="lazy";i.alt=p.ma;i.src=linkAnh(p.anh);
+  i.onerror=()=>i.replaceWith("Lỗi ảnh");b.append(i);
   b.onclick=()=>xem(p);return b;
 }
 function xem(p){
-  const d=$("#ct"),o=el("div"),dong=el("button","nut","Đóng"),anh=oAnh(p);
-  anh.onclick=null;dong.onclick=()=>d.close();
-  o.append(el("div","ma",p.ma),el("p","",p.ten),el("p","","Kích cỡ: "+p.co),el("p","","Thuộc tính: "+p.tt),el("p","",p.them),el("div","gia",gia(p.gia)),el("br"),dong);
+  const d=$("#ct"),o=el("div"),anh=oAnh(p);anh.onclick=null;
+  const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu");
+  o.append(el("h3","",[thuongHieu,p.co].filter(Boolean).join(" · ")||p.ten||p.ma));
+  const t=el("table","bangct");
+  [["Mã hàng",p.ma],["Tên sản phẩm",p.ten],["Thương hiệu",thuongHieu],["Đường kính",p.co],
+   ["Màu sắc",mau],["Quy cách đóng gói",layTT(p,"quy cách")||layTT(p,"đóng gói")],
+   ["Giá bán / cái",gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái · Giá sỉ cố định":"")]]
+   .filter(x=>x[1]).forEach(x=>{const r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=x[1]});
+  const inbox=el("a","nut hong","Inbox chốt đơn");inbox.href="https://zalo.me/"+CAI_DAT.zalo.replace(/\D/g,"");
+  const dong=el("button","nut","Đóng");dong.onclick=()=>d.close();
+  o.append(t,inbox,dong);
   d.replaceChildren(anh,o);d.showModal();
 }
 function the(p){
   const a=el("article","sp"),o=el("div");
-  o.append(el("div","ma",p.ma),el("div","",p.ten),el("div","",p.co),el("div","",p.tt),el("div","gia",gia(p.gia)));
+  const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu");
+  o.append(el("div","ma","Mã "+p.ma));
+  o.append(el("div","",[thuongHieu,p.co].filter(Boolean).join(" · ")||p.ten));
+  if(mau)o.append(el("div","","Màu: "+mau+(p.ten?" · "+p.ten:"")));
+  o.append(el("div","gia",gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"")));
+  const b=el("button","xemct","Xem chi tiết");b.onclick=()=>xem(p);o.append(b);
   a.append(oAnh(p),o);return a;
 }
 function bang(list){
-  const layTT=(p,ten)=>{const d=p.tt.split("\n").find(x=>x.toLowerCase().startsWith(ten));return d?d.split(":").slice(1).join(":").trim():""};
   const nhom=[];
   list.forEach(p=>{if(p.ten.trim()||!nhom.length)nhom.push([]);nhom[nhom.length-1].push(p)});
   const w=el("div");
@@ -179,25 +206,26 @@ function bang(list){
     chu.append(el("span","nhan vang","Giá sỉ cố định"));
     tren.append(anh,chu);the.append(tren);
     dongTen.slice(1).forEach(t=>the.append(el("div","dongtt",t)));
+    const cotThem=[];
+    g.forEach(p=>p.tt.split("\n").forEach(d=>{const ten=d.split(":")[0].trim();
+      if(ten&&!/^(thương hiệu|đóng gói)$/i.test(ten)&&!cotThem.includes(ten))cotThem.push(ten)}));
     const cuon=el("div","cuon"),t=el("table"),h=t.insertRow();
-    ["STT","Mã hàng","Kích cỡ","Giá bán / cái","Đóng gói"].forEach(x=>h.append(el("th","",x)));
+    ["STT","Mã hàng",...(g.some(p=>p.co)?["Kích cỡ"]:[]),...cotThem,"Giá bán / cái"].forEach(x=>h.append(el("th","",x)));
     g.forEach((p,i)=>{const r=t.insertRow();
       r.insertCell().textContent=i+1;
       r.insertCell().append(el("span","ma",p.ma));
-      r.insertCell().textContent=p.co;
-      r.insertCell().textContent=gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"");
-      r.insertCell().textContent=layTT(p,"đóng gói")});
-    cuon.append(t);
-    the.append(cuon,el("div","dongtt","Giá sỉ cố định, không đổi theo số lượng – inbox để chốt đơn."));
-    w.append(the);
+      if(g.some(x=>x.co))r.insertCell().textContent=p.co;
+      cotThem.forEach(ten=>r.insertCell().textContent=layTT(p,chuan(ten)));
+      r.insertCell().textContent=gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"")});
+    cuon.append(t);the.append(cuon);w.append(the);
   });
   return w;
 }
 const dsMuc=()=>{const m=[...MUC];sp.forEach(p=>{if(!m.some(x=>chuan(x)==chuan(p.muc)))m.push(p.muc)});return m};
 function veLoc(){
-  $("#loc").replaceChildren(...["",...dsMuc().filter(Boolean)].map(m=>{
-    const b=el("button","",m||"Tất cả");b.setAttribute("aria-pressed",m==chon);
-    b.onclick=()=>{chon=m;veLoc();ve()};return b}));
+  $("#loc").replaceChildren(...dsMuc().filter(Boolean).map((m,i)=>{
+    const b=el("button","",NHANMUC[MUC.indexOf(m)]||m);b.setAttribute("aria-pressed",m==chon);
+    b.onclick=()=>{chon=chon==m?"":m;veLoc();ve()};return b}));
 }
 function ve(){
   const q=chuan($("#tim").value),ds=$("#ds");ds.replaceChildren();
@@ -205,10 +233,14 @@ function ve(){
     if(chon&&chon!=m)return;
     const l=sp.filter(p=>chuan(p.muc)==chuan(m)&&chuan(p.ma).includes(q));
     if(!l.length)return;
+    const dau=el("div","mucdau");
+    dau.append(el("div","nho","CATALOG · "+chuan(m).toUpperCase()),
+      el("h2","",(NHANMUC[MUC.indexOf(m)]||m)+"."),
+      el("p","","Bấm vào ảnh để xem mã hàng, thương hiệu, đường kính, màu sắc, quy cách đóng gói và giá sỉ cố định"));
     let khoi;
     if(chuan(m)==chuan("Mũi Khoan"))khoi=bang(l);
     else{khoi=el("div","luoi");khoi.append(...l.map(the))}
-    ds.append(el("h2","",m||"Khác"),khoi);
+    ds.append(dau,khoi);
   });
   $("#bao").textContent=ds.children.length?"":"Không có sản phẩm phù hợp.";
 }
