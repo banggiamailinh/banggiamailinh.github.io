@@ -31,19 +31,19 @@ h2{color:var(--dam);margin:26px 0 10px}
 .cuon{overflow-x:auto;background:var(--the);border-radius:14px;border:1px solid var(--vien)}
 table{border-collapse:collapse;width:100%;min-width:560px}
 th,td{padding:8px;border-bottom:1px solid var(--vien);text-align:left}
-th{background:var(--mint)}td .anh{width:60px;padding:3px;font-size:11px}
+th{background:var(--mint)}
 dialog{border:0;border-radius:16px;padding:0;width:min(94vw,520px);background:var(--the);color:var(--chu)}
 dialog>div{padding:12px 16px 18px}dialog::backdrop{background:#0008}
 footer{background:var(--hong);padding:24px 16px;text-align:center}
 footer ul{list-style:none;padding:0}
 #bao{text-align:center;padding:30px 0}
-  .thegioithieu{background:linear-gradient(180deg,#fff,#e6f7ef);border:1px solid var(--vien);border-radius:18px;padding:16px;margin-bottom:10px}
+.thegioithieu{background:linear-gradient(180deg,#fff,#e6f7ef);border:1px solid var(--vien);border-radius:18px;padding:16px;margin-bottom:14px;color:#35282d}
 .thegioithieu .tren{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .thegioithieu img{width:min(320px,100%);aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--vien);border-radius:14px;padding:8px}
-.thegioithieu h3{font-family:'Baloo 2',sans-serif;font-size:clamp(24px,5vw,36px);color:var(--dam);margin:0}
+.thegioithieu h3{font-family:'Baloo 2',sans-serif;font-size:clamp(24px,5vw,36px);color:#b0305c;margin:0}
 .nhan{display:inline-block;background:#fff;border:1px solid var(--vien);border-radius:99px;padding:4px 12px;margin:6px 6px 0 0;font-size:14px}
 .nhan.vang{background:#fff3c9}
-.dongtt{border-top:1px solid var(--vien);padding:10px 2px;margin-top:10px}
+.dongtt{border-top:1px solid var(--vien);padding:10px 2px;margin-top:10px;white-space:pre-line}
 .sp div,dialog p,td{white-space:pre-line}
 </style>
 </head>
@@ -73,7 +73,6 @@ const $=s=>document.querySelector(s);
 const chuan=s=>(s||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 let sp=[],chon="";
-
 document.querySelectorAll(".lienhe").forEach(o=>{
   const a=el("a","nut","Gọi "+CAI_DAT.hotline);a.href="tel:"+CAI_DAT.hotline.replace(/[^\d+]/g,"");
   const z=el("a","nut","Nhắn Zalo");z.href="https://zalo.me/"+CAI_DAT.zalo.replace(/\D/g,"");
@@ -81,7 +80,6 @@ document.querySelectorAll(".lienhe").forEach(o=>{
 });
 $("#dc").textContent="Địa chỉ: "+CAI_DAT.diaChi;
 CAI_DAT.chinhSachSi.forEach(t=>$("#cs").append(el("li","",t)));
-
 function docCSV(t){
   const rows=[];let r=[],o="",q=false;
   for(let i=0;i<t.length;i++){const c=t[i];
@@ -96,8 +94,8 @@ function cacLink(u){
   if(u.includes("/d/e/"))return [u.replace(/\/pubhtml.*$/,"/pub?output=csv")];
   const id=(u.match(/\/d\/([\w-]+)/)||[])[1];
   if(!id)return [];
-  const g=(u.match(/gid=(\d+)/)||[])[1]||"0", goc="https://docs.google.com/spreadsheets/d/"+id;
-  return [goc+"/export?format=csv&gid="+g, goc+"/gviz/tq?tqx=out:csv&headers=0&gid="+g];
+  const g=(u.match(/gid=(\d+)/)||[])[1]||"0",goc="https://docs.google.com/spreadsheets/d/"+id;
+  return [goc+"/export?format=csv&gid="+g,goc+"/gviz/tq?tqx=out:csv&headers=0&gid="+g];
 }
 const tenMuc=t=>{const c=chuan(t);return c.includes("khoan")?MUC[0]:c.includes("mài")?MUC[5]:c.includes("gạch")?MUC[2]:c.includes("tường")?MUC[3]:c.includes("gỗ")?MUC[4]:c.includes("kim loại")?MUC[1]:""};
 const laCotMa=x=>["mã","mã hàng"].includes(chuan(x));
@@ -107,7 +105,7 @@ function docBang(rows){
   for(const r of rows){
     if(r.some(laCotMa)){dau=r.map(chuan);continue}
     const co=r.filter(x=>x.trim());
-      if(co.length==1&&tenMuc(co[0])){muc=tenMuc(co[0]);continue}
+    if(co.length==1&&tenMuc(co[0])){muc=tenMuc(co[0]);continue}
     if(!dau)continue;
     const vt=(...n)=>dau.findIndex(h=>n.some(x=>h.startsWith(x)));
     const lay=(...n)=>(r[vt(...n)]||"").trim();
@@ -119,7 +117,7 @@ function docBang(rows){
       if(!v||!h||laCotMa(h)||/^(stt|mục|tên|kích cỡ|đường kính|giá|link ảnh|hình ảnh|trạng thái|phân loại)/.test(h))return;
       const nhan=h=="thuộc tính"?"":h[0].toUpperCase()+h.slice(1)+": ";
       (/^(ghi chú|công dụng|quy cách)/.test(h)?dai:ngan).push(nhan+v)});
-       kq.push({ma,muc:tenMuc(lay("mục"))||lay("mục")||muc,ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ"),
+    kq.push({ma,muc:tenMuc(lay("mục"))||lay("mục")||muc,ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ"),
       tt:ngan.join("\n"),them:dai.join("\n"),anh:lay("link ảnh")||"anh/"+encodeURIComponent(ma)+".jpg"});
   }
   return kq;
@@ -133,7 +131,7 @@ async function tai(){
         if(!res.ok)continue;
         const rows=docCSV(await res.text());
         if(!rows.some(r=>r.some(laCotMa)))continue;
-               sp=sp.concat(docBang(rows).map(p=>({...p,muc:p.muc||(link===link2?"Mũi Khoan":"")})));break;
+        sp=sp.concat(docBang(rows).map(p=>({...p,muc:p.muc||(link===link2?"Mũi Khoan":"")})));break;
       }catch(e){}
     }
   }
@@ -190,8 +188,8 @@ function bang(list){
       r.insertCell().textContent=gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"");
       r.insertCell().textContent=layTT(p,"đóng gói")});
     cuon.append(t);
-    const ghi=el("div","dongtt","Giá sỉ cố định, không đổi theo số lượng – inbox để chốt đơn.");
-    the.append(cuon,ghi);w.append(the);
+    the.append(cuon,el("div","dongtt","Giá sỉ cố định, không đổi theo số lượng – inbox để chốt đơn."));
+    w.append(the);
   });
   return w;
 }
