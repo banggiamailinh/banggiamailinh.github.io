@@ -6,38 +6,40 @@
 <title>Bảng Giá Sỉ Mai Linh</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--nen:#fff6f8;--the:#fff;--hong:#ffd3df;--hongnhat:#ffeef3;--dam:#b0305c;--mint:#a8e6cf;--mintnhat:#e6f7ef;--chu:#35282d;--vien:#f3dbe2}
+:root{color-scheme:light;--nen:#fff6f8;--hong:#ffd3df;--hongnhat:#ffeef3;--dam:#b0305c;--mint:#a8e6cf;--mintnhat:#e6f7ef;--chu:#35282d;--vien:#f3dbe2}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#ffeef3,#fff6f8 300px,#e6f7ef);color:var(--chu);font:15px/1.5 'Be Vietnam Pro',sans-serif}
 h1,h2,h3,.ma{font-family:'Baloo 2',sans-serif;line-height:1.15}
 header{text-align:center;padding:28px 16px 10px}
 .nho{letter-spacing:3px;font-size:12px;font-weight:700;color:#8a6d77}
 h1{font-size:clamp(40px,9vw,64px);margin:6px 0 0;color:var(--dam)}
 h1 span{display:block;color:#3aa17e}
-.chuyen{margin:10px 0 4px}
-.dam{font-weight:700}
+.chuyen{margin:10px 0 4px}.dam{font-weight:700}
 .nut{display:inline-block;margin:8px 4px 0;padding:10px 18px;border-radius:99px;background:#fff;border:1px solid var(--vien);color:var(--chu);text-decoration:none;font-weight:600;cursor:pointer;font:inherit}
 .nut.hong{background:var(--dam);color:#fff;border-color:var(--dam)}
 nav{position:sticky;top:0;background:#fff6f8ee;padding:10px 12px;z-index:2}
 input{width:100%;max-width:520px;display:block;margin:0 auto 10px;padding:11px 16px;border:2px solid var(--hong);border-radius:99px;background:#fff;color:var(--chu);font:inherit}
 #loc{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:auto}
-#loc button{border:1px solid var(--vien);background:#fff;border-radius:14px;padding:12px;font:inherit;font-weight:600;cursor:pointer;color:var(--chu);text-align:center}
+#loc button{border:1px solid var(--vien);background:#fff;border-radius:14px;padding:12px;font:inherit;font-weight:600;cursor:pointer;color:var(--chu)}
 #loc button[aria-pressed=true]{background:var(--hongnhat);border-color:var(--hong)}
 main{max-width:1100px;margin:auto;padding:0 12px 32px}
 .mucdau{text-align:center;margin:30px 0 14px}
 .mucdau .nho{color:#3aa17e}
 .mucdau h2{font-size:clamp(26px,6vw,40px);color:var(--dam);margin:4px 0;text-transform:uppercase}
 .mucdau p{margin:0;color:#6b565e}
+.daumucnho{font-size:24px;color:#3aa17e;margin:22px 0 10px;text-transform:uppercase}
+.bangthongtin{background:#fff;border:1px solid var(--vien);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.bangthongtin table{width:100%;min-width:0}
 .luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .sp{background:#fff;border:1px solid var(--vien);border-radius:18px;overflow:hidden}
-.sp>div{padding:10px 14px 14px;text-align:center}
+.sp>div{padding:10px 14px 14px}
 .anh{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;background:#fff;border:0;padding:10px;color:#777;cursor:pointer}
 .anh img{width:100%;height:100%;object-fit:contain}
 .ma{font-size:28px;font-weight:800;color:var(--dam)}
-.gia{font-weight:700;font-size:18px;color:#3aa17e;margin:6px 0}
-.xemct{width:100%;padding:10px;border:0;border-radius:12px;background:var(--mintnhat);font:inherit;font-weight:700;cursor:pointer;color:var(--chu)}
+.gia{font-weight:700;font-size:18px;color:var(--dam);margin:6px 0}
+.xemct{padding:8px 20px;border:0;border-radius:99px;background:var(--hong);font:inherit;font-weight:700;cursor:pointer;color:var(--chu)}
 .cuon{overflow-x:auto;background:#fff;border-radius:14px;border:1px solid var(--vien)}
 table{border-collapse:collapse;width:100%;min-width:520px}
-th,td{padding:9px 10px;border-bottom:1px solid var(--vien);text-align:left}
+th,td{padding:9px 10px;border-bottom:1px solid var(--vien);text-align:left;white-space:pre-line}
 th{background:var(--mintnhat)}
 .thegioithieu{background:linear-gradient(180deg,#fff,#e6f7ef);border:1px solid var(--vien);border-radius:18px;padding:16px;margin-bottom:14px}
 .thegioithieu .tren{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -56,7 +58,6 @@ dialog h3{color:var(--dam);font-size:26px;margin:6px 0}
 footer{background:var(--hong);padding:24px 16px;text-align:center}
 footer ul{list-style:none;padding:0}
 #bao{text-align:center;padding:30px 0}
-td{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -84,6 +85,14 @@ td{white-space:pre-line}
 <script>
 const MUC=["Mũi Khoan","Đá Cắt Kim Loại","Lưỡi Cắt Gạch","Lưỡi Cắt Tường","Lưỡi Cắt Gỗ","Đá Mài"];
 const NHANMUC=["1. Mũi Khoan","2. Đá Cắt Kim Loại","3. Lưỡi Cắt Gạch – kim cương","4. Lưỡi Cắt Tường","5. Lưỡi Cắt Gỗ","6. Đá Mài"];
+const DAUMUC={
+ "Lưỡi Cắt Gỗ":{nho:"CATALOG · LƯỠI CƯA GỖ HỢP KIM",tieuDe:"5. Lưỡi Cắt Gỗ - Lưỡi cưa gỗ hợp kim",
+  huongDan:"Bấm vào ảnh để xem phân loại, thương hiệu, màu sắc, đường kính, lỗ trục, độ dày lưỡi, số răng, giá sỉ, quy cách đóng gói và ghi chú",
+  thongTin:[["Chất liệu","Răng hợp kim cứng"],["Phôi thép","Thép hợp kim nhập khẩu loại 75"],
+   ["Xử lý","Tôi luyện ở nhiệt độ cao"],["Đặc điểm","Hạn chế bắn đạn, hạn chế cháy lưỡi khi cắt, loại chống đinh"],
+   ["Công dụng","Cắt gỗ tự nhiên, ván ép, ván phủ bề mặt, ván nhiều lớp và các loại ván công nghiệp"],
+   ["Hiệu quả cắt","Đường cắt phẳng mịn, hạn chế mẻ cạnh, cắt ổn định"]]}
+};
 const $=s=>document.querySelector(s);
 const chuan=s=>(s||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -132,7 +141,7 @@ function docBang(rows){
       if(!v||!h||laCotMa(h)||/^(stt|mục|tên|kích cỡ|đường kính|giá|link ảnh|hình ảnh|trạng thái|phân loại)/.test(h))return;
       const nhan=h=="thuộc tính"?"":h[0].toUpperCase()+h.slice(1)+": ";
       (/^(ghi chú|công dụng|quy cách)/.test(h)?dai:ngan).push(nhan+v)});
-    kq.push({ma,muc:tenMuc(lay("mục"))||lay("mục")||muc,ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ"),
+    kq.push({ma,muc:tenMuc(lay("mục"))||lay("mục")||muc,phanLoai:lay("phân loại"),ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ"),
       tt:ngan.join("\n"),them:dai.join("\n"),anh:lay("link ảnh")||"anh/"+encodeURIComponent(ma)+".jpg"});
   }
   return kq;
@@ -170,8 +179,11 @@ function xem(p){
   const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu");
   o.append(el("h3","",[thuongHieu,p.co].filter(Boolean).join(" · ")||p.ten||p.ma));
   const t=el("table","bangct");
-  [["Mã hàng",p.ma],["Tên sản phẩm",p.ten],["Thương hiệu",thuongHieu],["Đường kính",p.co],
-   ["Màu sắc",mau],["Quy cách đóng gói",layTT(p,"quy cách")||layTT(p,"đóng gói")],
+  [["Mã hàng",p.ma],["Tên sản phẩm",p.ten],["Phân loại",p.phanLoai],["Thương hiệu",thuongHieu],
+   ["Đường kính",p.co],["Màu sắc",mau],
+   ...p.tt.split("\n").filter(x=>x&&!/^(thương hiệu|màu)/i.test(x)).map(x=>[x.split(":")[0],x.split(":").slice(1).join(":").trim()]),
+   ["Quy cách đóng gói",layTT(p,"quy cách")||layTT(p,"đóng gói")],
+   ["Ghi chú",layTT(p,"ghi chú")],
    ["Giá bán / cái",gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái · Giá sỉ cố định":"")]]
    .filter(x=>x[1]).forEach(x=>{const r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=x[1]});
   const inbox=el("a","nut hong","Inbox chốt đơn");inbox.href="https://zalo.me/"+CAI_DAT.zalo.replace(/\D/g,"");
@@ -223,7 +235,7 @@ function bang(list){
 }
 const dsMuc=()=>{const m=[...MUC];sp.forEach(p=>{if(!m.some(x=>chuan(x)==chuan(p.muc)))m.push(p.muc)});return m};
 function veLoc(){
-  $("#loc").replaceChildren(...dsMuc().filter(Boolean).map((m,i)=>{
+  $("#loc").replaceChildren(...dsMuc().filter(Boolean).map(m=>{
     const b=el("button","",NHANMUC[MUC.indexOf(m)]||m);b.setAttribute("aria-pressed",m==chon);
     b.onclick=()=>{chon=chon==m?"":m;veLoc();ve()};return b}));
 }
@@ -233,14 +245,29 @@ function ve(){
     if(chon&&chon!=m)return;
     const l=sp.filter(p=>chuan(p.muc)==chuan(m)&&chuan(p.ma).includes(q));
     if(!l.length)return;
+    const rieng=DAUMUC[m]||{};
     const dau=el("div","mucdau");
-    dau.append(el("div","nho","CATALOG · "+chuan(m).toUpperCase()),
-      el("h2","",(NHANMUC[MUC.indexOf(m)]||m)+"."),
-      el("p","","Bấm vào ảnh để xem mã hàng, thương hiệu, đường kính, màu sắc, quy cách đóng gói và giá sỉ cố định"));
-    let khoi;
-    if(chuan(m)==chuan("Mũi Khoan"))khoi=bang(l);
-    else{khoi=el("div","luoi");khoi.append(...l.map(the))}
-    ds.append(dau,khoi);
+    dau.append(el("div","nho",rieng.nho||("CATALOG · "+chuan(m).toUpperCase())),
+      el("h2","",(rieng.tieuDe||NHANMUC[MUC.indexOf(m)]||m)+"."),
+      el("p","",rieng.huongDan||"Bấm vào ảnh để xem mã hàng, thương hiệu, đường kính, màu sắc, quy cách đóng gói và giá sỉ cố định"));
+    ds.append(dau);
+    if(rieng.thongTin){
+      const hop=el("div","bangthongtin"),t=el("table","bangct");
+      rieng.thongTin.forEach(x=>{const r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=x[1]});
+      hop.append(t);ds.append(hop);
+    }
+    if(chuan(m)==chuan("Mũi Khoan")){ds.append(bang(l));return}
+    if(chuan(m)==chuan("Đá Mài")){
+      const loai=[...new Set(l.map(p=>p.phanLoai||"Khác"))];
+      loai.forEach(tenLoai=>{
+        ds.append(el("h3","daumucnho",tenLoai));
+        const luoi=el("div","luoi");
+        luoi.append(...l.filter(p=>(p.phanLoai||"Khác")==tenLoai).map(the));
+        ds.append(luoi);
+      });
+      return;
+    }
+    const luoi=el("div","luoi");luoi.append(...l.map(the));ds.append(luoi);
   });
   $("#bao").textContent=ds.children.length?"":"Không có sản phẩm phù hợp.";
 }
