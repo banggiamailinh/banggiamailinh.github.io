@@ -108,4 +108,171 @@ function docCSV(t){
   for(let i=0;i<t.length;i++){const c=t[i];
     if(q){if(c=='"'){if(t[i+1]=='"'){o+='"';i++}else q=false}else o+=c}
     else if(c=='"')q=true;
-    else if(c==","){r.push(o);o
+    else if(c==","){r.push(o);o=""}
+    else if(c=="\n"){r.push(o);rows.push(r);r=[];o=""}
+    else if(c!="\r")o+=c}
+  r.push(o);rows.push(r);return rows;
+}
+function cacLink(u){
+  if(u.includes("/d/e/"))return [u.replace(/\/pubhtml.*$/,"/pub?output=csv")];
+  const id=(u.match(/\/d\/([\w-]+)/)||[])[1];
+  if(!id)return [];
+  const g=(u.match(/gid=(\d+)/)||[])[1]||"0",goc="https://docs.google.com/spreadsheets/d/"+id;
+  return [goc+"/export?format=csv&gid="+g,goc+"/gviz/tq?tqx=out:csv&headers=0&gid="+g];
+}
+const tenMuc=t=>{const c=chuan(t);return c.includes("khoan")?MUC[0]:c.includes("mài")?MUC[5]:c.includes("gạch")?MUC[2]:c.includes("tường")?MUC[3]:c.includes("gỗ")?MUC[4]:c.includes("kim loại")?MUC[1]:""};
+const laCotMa=x=>["mã","mã hàng"].includes(chuan(x));
+const tenNgan=t=>(t||"").split("\n")[0].replace(/^tên\s*:\s*/i,"").split(/chất liệu\s*:/i)[0].trim();
+function docBang(rows){
+  let muc="",dau=null,cotTT=-1,phanLoaiCuoi="";const kq=[];
+  rows.forEach(r=>{const i=r.findIndex(x=>chuan(x)=="trạng thái");if(i>=0&&r.some(laCotMa))cotTT=i});
+  for(const r of rows){
+    if(r.some(laCotMa)){dau=r.map(chuan);continue}
+    const co=r.filter(x=>x.trim());
+    if(co.length==1&&tenMuc(co[0])){muc=tenMuc(co[0]);phanLoaiCuoi="";continue}
+    if(!dau)continue;
+    const vt=(...n)=>dau.findIndex(h=>n.some(x=>h.startsWith(x)));
+    const lay=(...n)=>(r[vt(...n)]||"").trim();
+    const ma=(r[dau.findIndex(laCotMa)]||"").trim();
+    const st=dau.indexOf("trạng thái");
+    if(!ma||chuan(r[st>=0?st:cotTT])!="chốt")continue;
+    if(lay("phân loại"))phanLoaiCuoi=lay("phân loại");
+    const ngan=[],dai=[];
+    dau.forEach((h,i)=>{const v=(r[i]||"").trim();
+      if(!v||!h||laCotMa(h)||/^(stt|mục|tên|kích cỡ|đường kính|giá|link ảnh|hình ảnh|trạng thái|phân loại)/.test(h))return;
+      const nhan=h=="thuộc tính"?"":h[0].toUpperCase()+h.slice(1)+": ";
+      (/^(ghi chú|công dụng|quy cách)/.test(h)?dai:ngan).push(nhan+v)});
+    kq.push({ma,muc:tenMuc(lay("mục"))||lay("mục")||muc,phanLoai:phanLoaiCuoi,ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ"),
+      tt:ngan.join("\n"),them:dai.join("\n"),anh:lay("link ảnh")||"anh/"+encodeURIComponent(ma)+".jpg"});
+  }
+  return kq;
+}
+async function tai(){
+  const link2=CAI_DAT.linkTrangTinh.replace(/gid=\d+/,"gid=1005886578");
+  for(const link of [CAI_DAT.linkTrangTinh,link2]){
+    for(const u of cacLink(link)){
+      try{
+        const res=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
+        if(!res.ok)continue;
+        const rows=docCSV(await res.text());
+        if(!rows.some(r=>r.some(laCotMa)))continue;
+        sp=sp.concat(docBang(rows).map(p=>({...p,muc:p.muc||(link===link2?"Mũi Khoan":"")})));break;
+      }catch(e){}
+    }
+  }
+  if(sp.length){veLoc();ve();return}
+  $("#bao").textContent="Chưa đọc được bảng giá. Kiểm tra link và quyền chia sẻ của trang tính.";
+}
+const gia=g=>/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(g)?Number(g.replace(/[.,]/g,"")).toLocaleString("vi-VN")+"đ":g||"Liên hệ";
+const layTT=(p,ten)=>{const d=(p.tt+"\n"+p.them).split("\n").find(x=>chuan(x).startsWith(ten));return d?d.split(":").slice(1).join(":").trim():""};
+function linkAnh(u){
+  const m=u.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/);
+  return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w900":u;
+}
+function oAnh(p){
+  const b=el("button","anh");b.setAttribute("aria-label","Xem chi tiết "+p.ma);
+  const i=el("img");i.loading="lazy";i.alt=p.ma;i.src=linkAnh(p.anh);
+  i.onerror=()=>i.replaceWith("Lỗi ảnh");b.append(i);
+  b.onclick=()=>xem(p);return b;
+}
+function xem(p){
+  const d=$("#ct"),o=el("div"),anh=oAnh(p);anh.onclick=null;
+  const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu");
+  o.append(el("h3","",[thuongHieu,p.co].filter(Boolean).join(" · ")||tenNgan(p.ten)||p.ma));
+  const t=el("table","bangct");
+  [["Mã hàng",p.ma],["Tên sản phẩm",tenNgan(p.ten)],["Phân loại",p.phanLoai],["Thương hiệu",thuongHieu],
+   ["Đường kính",p.co],["Màu sắc",mau],
+   ...p.tt.split("\n").filter(x=>x&&!/^(thương hiệu|màu)/i.test(x)).map(x=>[x.split(":")[0],x.split(":").slice(1).join(":").trim()]),
+   ["Quy cách đóng gói",layTT(p,"quy cách")||layTT(p,"đóng gói")],
+   ["Ghi chú",layTT(p,"ghi chú")],
+   ["Giá bán / cái",gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái · Giá sỉ cố định":"")]]
+   .filter(x=>x[1]).forEach(x=>{const r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=x[1]});
+  const inbox=el("a","nut hong","Inbox chốt đơn");inbox.href="https://zalo.me/"+CAI_DAT.zalo.replace(/\D/g,"");
+  const dong=el("button","nut","Đóng");dong.onclick=()=>d.close();
+  o.append(t,inbox,dong);
+  d.replaceChildren(anh,o);d.showModal();
+}
+function the(p){
+  const a=el("article","sp"),o=el("div");
+  const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu");
+  o.append(el("div","ma","Mã "+p.ma));
+  o.append(el("div","",[thuongHieu,p.co].filter(Boolean).join(" · ")||tenNgan(p.ten)));
+  if(mau)o.append(el("div","","Màu: "+mau+(tenNgan(p.ten)?" · "+tenNgan(p.ten):"")));
+  o.append(el("div","gia",gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"")));
+  const b=el("button","xemct","Xem chi tiết");b.onclick=()=>xem(p);o.append(b);
+  a.append(oAnh(p),o);return a;
+}
+function bang(list){
+  const nhom=[];
+  list.forEach(p=>{if(p.ten.trim()||!nhom.length)nhom.push([]);nhom[nhom.length-1].push(p)});
+  const w=el("div");
+  nhom.forEach(g=>{
+    const dau=g[0];
+    const dongTen=(dau.ten||"Mũi Khoan").split("\n").map(x=>x.trim()).filter(Boolean);
+    const the=el("div","thegioithieu"),tren=el("div","tren"),chu=el("div");
+    const anh=el("img");anh.src="anh/"+encodeURIComponent(dau.ma)+".jpg";anh.alt=dongTen[0];
+    anh.onerror=()=>anh.replaceWith("Chưa có ảnh chung");
+    chu.append(el("h3","",tenNgan(dongTen[0])));
+    const thuongHieu=layTT(dau,"thương hiệu"),dongGoi=layTT(dau,"đóng gói");
+    if(thuongHieu)chu.append(el("div","","Thương hiệu: "+thuongHieu));
+    if(dongGoi)chu.append(el("span","nhan","Đóng gói "+dongGoi));
+    tren.append(anh,chu);the.append(tren);
+    dongTen.slice(1).forEach(t=>the.append(el("div","dongtt",t)));
+    const cotThem=[];
+    g.forEach(p=>p.tt.split("\n").forEach(d=>{const ten=d.split(":")[0].trim();
+      if(ten&&!/^(thương hiệu|đóng gói)$/i.test(ten)&&!cotThem.includes(ten))cotThem.push(ten)}));
+    const cuon=el("div","cuon"),t=el("table"),h=t.insertRow();
+    ["STT","Mã hàng",...(g.some(p=>p.co)?["Kích cỡ"]:[]),...cotThem,"Giá bán / cái"].forEach(x=>h.append(el("th","",x)));
+    g.forEach((p,i)=>{const r=t.insertRow();
+      r.insertCell().textContent=i+1;
+      r.insertCell().append(el("span","ma",p.ma));
+      if(g.some(x=>x.co))r.insertCell().textContent=p.co;
+      cotThem.forEach(ten=>r.insertCell().textContent=layTT(p,chuan(ten)));
+      r.insertCell().textContent=gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"")});
+    cuon.append(t);the.append(cuon);w.append(the);
+  });
+  return w;
+}
+const dsMuc=()=>{const m=[...MUC];sp.forEach(p=>{if(!m.some(x=>chuan(x)==chuan(p.muc)))m.push(p.muc)});return m};
+function veLoc(){
+  $("#loc").replaceChildren(...dsMuc().filter(Boolean).map(m=>{
+    const b=el("button","",NHANMUC[MUC.indexOf(m)]||m);b.setAttribute("aria-pressed",m==chon);
+    b.onclick=()=>{chon=chon==m?"":m;veLoc();ve()};return b}));
+}
+function ve(){
+  const q=chuan($("#tim").value),ds=$("#ds");ds.replaceChildren();
+  dsMuc().forEach(m=>{
+    if(chon&&chon!=m)return;
+    const l=sp.filter(p=>chuan(p.muc)==chuan(m)&&chuan(p.ma).includes(q));
+    if(!l.length)return;
+    const rieng=DAUMUC[m]||{};
+    const dau=el("div","mucdau");
+    dau.append(el("div","nho",rieng.nho||("CATALOG · "+chuan(m).toUpperCase())),
+      el("h2","",(rieng.tieuDe||NHANMUC[MUC.indexOf(m)]||m)+"."),
+      el("p","",rieng.huongDan||"Bấm vào ảnh để xem mã hàng, thương hiệu, đường kính, màu sắc, quy cách đóng gói và giá sỉ cố định"));
+    ds.append(dau);
+    if(rieng.thongTin){
+      const hop=el("div","bangthongtin"),t=el("table","bangct");
+      rieng.thongTin.forEach(x=>{const r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=x[1]});
+      hop.append(t);ds.append(hop);
+    }
+    if(chuan(m)==chuan("Mũi Khoan")){ds.append(bang(l));return}
+    if(chuan(m)==chuan("Đá Mài")){
+      const loai=[...new Set(l.map(p=>p.phanLoai||"Khác"))];
+      loai.forEach(tenLoai=>{
+        ds.append(el("h3","daumucnho",tenLoai));
+        const luoi=el("div","luoi");
+        luoi.append(...l.filter(p=>(p.phanLoai||"Khác")==tenLoai).map(the));
+        ds.append(luoi);
+      });
+      return;
+    }
+    const luoi=el("div","luoi");luoi.append(...l.map(the));ds.append(luoi);
+  });
+  $("#bao").textContent=ds.children.length?"":"Không có sản phẩm phù hợp.";
+}
+$("#tim").oninput=ve;
+tai();
+</script>
+</body>
+</html>
