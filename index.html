@@ -7,15 +7,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--hong:#ffd3df;--hongnhat:#ffeef3;--dam:#b0305c;--mintnhat:#e6f7ef;--chu:#35282d;--vien:#f3dbe2}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--chu);font:16px/1.5 'Be Vietnam Pro',sans-serif;padding-bottom:76px}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--chu);font:16px/1.5 'Be Vietnam Pro',sans-serif;padding-bottom:84px}
 h1,h2,h3,.ma{font-family:'Baloo 2',sans-serif;line-height:1.15}
+.banner{background:var(--dam);color:#fff;text-align:center;font-weight:800;padding:10px 12px;font-size:17px}
 header{text-align:center;padding:26px 16px 8px;background:linear-gradient(180deg,#ffeef3,#fff)}
 h1{font-size:clamp(32px,8vw,54px);margin:0;color:var(--dam)}
 .chuyen{margin:8px 0 4px}
 .giabuon{font-weight:700;color:#3aa17e;font-size:18px}
 .lienhedau{margin-top:10px;display:grid;gap:6px;justify-items:center}
 .lienhedau a{color:var(--chu);text-decoration:none;font-weight:700;background:#fff;border:1px solid var(--vien);border-radius:99px;padding:8px 18px}
-nav{position:sticky;top:0;background:#fffffff2;padding:10px 12px;z-index:2;border-bottom:1px solid var(--vien)}
+.diachi{margin:8px 0 0;font-weight:600}
+.visao{max-width:1100px;margin:18px auto 0;padding:0 12px}
+.visao h2{text-align:center;color:var(--dam);font-size:clamp(24px,6vw,36px);margin:0 0 12px}
+.saoluoi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.saoluoi{grid-template-columns:1fr 1fr}}
+.sao{background:var(--hongnhat);border:1px solid var(--vien);border-radius:16px;padding:14px 10px;text-align:center;font-weight:600}
+.sao .icon{font-size:30px;display:block;margin-bottom:4px}
+nav{position:sticky;top:0;background:#fffffff2;padding:10px 12px;z-index:2;border-bottom:1px solid var(--vien);margin-top:18px}
 input{width:100%;max-width:520px;display:block;margin:0 auto 10px;padding:12px 16px;border:2px solid var(--hong);border-radius:99px;background:#fff;color:var(--chu);font:inherit}
 #loc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #loc button{border:1px solid var(--vien);background:#fff;border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;color:var(--chu)}
@@ -35,6 +43,7 @@ main{max-width:1100px;margin:auto;padding:0 12px 32px}
 .anh{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;background:#fff;border:0;padding:10px;color:#777;cursor:pointer}
 .anh img{width:100%;height:100%;object-fit:contain}
 .ma{font-size:28px;font-weight:800;color:var(--dam)}
+.loiich{color:#3aa17e;font-weight:600;margin-top:4px}
 .giabuonnho{font-weight:700;color:#3aa17e;margin:6px 0}
 .xemct{padding:8px 20px;border:0;border-radius:99px;background:var(--hong);font:inherit;font-weight:700;cursor:pointer;color:var(--chu)}
 .cuon{overflow-x:auto;background:#fff;border-radius:14px;border:1px solid var(--vien)}
@@ -58,33 +67,58 @@ dialog h3{color:var(--dam);font-size:26px;margin:6px 0}
 .nut.hong{background:var(--dam);color:#fff;border-color:var(--dam)}
 footer{background:var(--hongnhat);padding:24px 16px;text-align:center}
 footer ul{list-style:none;padding:0}
+.camket{max-width:720px;margin:0 auto;font-weight:600}
 #bao{text-align:center;padding:30px 0}
 .thanhduoi{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#fffffff2;border-top:1px solid var(--vien)}
-.thanhduoi a{text-align:center;padding:14px 8px;border-radius:14px;color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+.thanhduoi a{text-align:center;padding:14px 4px;border-radius:14px;color:#fff;text-decoration:none;font-weight:800;font-size:15px}
 .thanhduoi .goi{background:var(--dam)}
 .thanhduoi .zalo{background:#3aa17e}
 </style>
 </head>
 <body>
+<div class="banner">Tìm Đại Lý - NPP toàn quốc | Tặng mẫu test FREE</div>
 <header>
   <h1>MAI LINH - BẢNG GIÁ SỈ</h1>
   <p class="chuyen">Chuyên sỉ - lẻ mũi khoan, đá cắt, đá mài | Tuyển NPP - Đại lý | Hàng trực tiếp xưởng Trung</p>
   <p class="giabuon">GIÁ BUÔN: LIÊN HỆ - Bấm vào ảnh từng mã để xem chi tiết</p>
-  <div class="lienhedau" id="lienhedau"></div>
+  <div class="lienhedau">
+    <a href="tel:0356362356">📞 Hotline: 0356362356</a>
+    <a href="https://zalo.me/0886735495">💬 Zalo: 0886735495</a>
+  </div>
+  <p class="diachi">Địa chỉ: Liêu Hạ - Yên Mỹ - Hưng Yên</p>
 </header>
+<section class="visao">
+  <h2>VÌ SAO CHỌN MAI LINH?</h2>
+  <div class="saoluoi">
+    <div class="sao"><span class="icon">🏭</span>Hàng trực tiếp xưởng Trung - Không qua trung gian</div>
+    <div class="sao"><span class="icon">📦</span>Hàng sẵn kho - Gửi đi luôn, không phải chờ đặt</div>
+    <div class="sao"><span class="icon">🧪</span>Tặng mẫu test FREE cho đại lý mới</div>
+    <div class="sao"><span class="icon">🧾</span>Đầy đủ VAT</div>
+    <div class="sao"><span class="icon">💰</span>Chiết khấu cao - Vốn nhỏ cũng lấy được</div>
+    <div class="sao"><span class="icon">🔄</span>Lỗi đổi mới - Hỗ trợ tư vấn chọn đúng mã</div>
+  </div>
+</section>
 <nav>
   <input id="tim" type="search" placeholder="Tìm mã hàng... ví dụ DL44" aria-label="Tìm mã hàng">
   <div id="loc"></div>
 </nav>
 <main><p id="bao">Đang tải bảng giá…</p><div id="ds"></div></main>
 <footer>
+  <h2>CAM KẾT MAI LINH</h2>
+  <p class="camket">Hàng trực tiếp xưởng Trung, sẵn kho gửi đi luôn. Tặng mẫu test FREE cho đại lý mới, đầy đủ VAT, chiết khấu cao, lỗi đổi mới và hỗ trợ tư vấn chọn đúng mã.</p>
   <h2>Liên hệ đặt hàng</h2>
-  <div class="lienhedau" id="lienhecuoi"></div>
-  <p id="dc"></p>
+  <div class="lienhedau">
+    <a href="tel:0356362356">📞 Hotline: 0356362356</a>
+    <a href="https://zalo.me/0886735495">💬 Zalo: 0886735495</a>
+  </div>
+  <p class="diachi">Địa chỉ: Liêu Hạ - Yên Mỹ - Hưng Yên</p>
   <h2>Chính sách sỉ</h2>
   <ul id="cs"></ul>
 </footer>
-<div class="thanhduoi" id="thanhduoi"></div>
+<div class="thanhduoi">
+  <a class="goi" href="tel:0356362356">📞 GỌI HOTLINE: 0356362356</a>
+  <a class="zalo" href="https://zalo.me/0886735495">💬 NHẮN ZALO: 0886735495</a>
+</div>
 <dialog id="ct"></dialog>
 <script src="cai-dat.js"></script>
 <script>
@@ -92,6 +126,12 @@ const MUC=["Mũi Khoan","Đá Cắt Kim Loại","Lưỡi Cắt Gạch","Lưỡi 
 const NHANMUC=["1. Mũi Khoan","2. Đá Cắt Kim Loại","3. Lưỡi Cắt Gạch – kim cương","4. Lưỡi Cắt Tường","5. Lưỡi Cắt Gỗ","6. Đá Mài"];
 const NHOMLOC=[["Tất cả",MUC],["Mũi khoan",["Mũi Khoan"]],
  ["Đá cắt",["Đá Cắt Kim Loại","Lưỡi Cắt Gạch","Lưỡi Cắt Tường","Lưỡi Cắt Gỗ"]],["Đá mài",["Đá Mài"]]];
+const LOIICH={"Mũi Khoan":"Khoan ngọt, bền mũi, ít gãy",
+ "Đá Cắt Kim Loại":"Cắt bén, cực ít hao, cắt ngọt, an toàn",
+ "Lưỡi Cắt Gạch":"Cắt ngọt, ít mẻ gạch, đường cắt mịn",
+ "Lưỡi Cắt Tường":"Cắt nhanh, ít bụi, bền lưỡi",
+ "Lưỡi Cắt Gỗ":"Cắt phẳng mịn, ít mẻ cạnh, hạn chế cháy lưỡi",
+ "Đá Mài":"Mài nhanh, ăn phôi tốt, bền đá"};
 const DAUMUC={
  "Lưỡi Cắt Gỗ":{nho:"CATALOG · LƯỠI CƯA GỖ HỢP KIM",tieuDe:"5. Lưỡi Cắt Gỗ - Lưỡi cưa gỗ hợp kim",
   huongDan:"Bấm vào ảnh để xem phân loại, thương hiệu, màu sắc, đường kính, lỗ trục, độ dày lưỡi, số răng, quy cách đóng gói và ghi chú",
@@ -104,17 +144,6 @@ const $=s=>document.querySelector(s);
 const chuan=s=>(s||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 let sp=[],chon="Tất cả";
-const soHotline=CAI_DAT.hotline,soZalo=CAI_DAT.zalo;
-["lienhedau","lienhecuoi"].forEach(id=>{
-  const o=document.getElementById(id);
-  const a=el("a","","📞 Hotline: "+soHotline);a.href="tel:"+soHotline.replace(/[^\d+]/g,"");
-  const z=el("a","","💬 Zalo: "+soZalo);z.href="https://zalo.me/"+soZalo.replace(/\D/g,"");
-  o.append(a,z);
-});
-const goi=el("a","goi","📞 GỌI HOTLINE");goi.href="tel:"+soHotline.replace(/[^\d+]/g,"");
-const nhanZalo=el("a","zalo","💬 NHẮN ZALO");nhanZalo.href="https://zalo.me/"+soZalo.replace(/\D/g,"");
-$("#thanhduoi").append(goi,nhanZalo);
-$("#dc").textContent="Địa chỉ: "+CAI_DAT.diaChi;
 CAI_DAT.chinhSachSi.forEach(t=>$("#cs").append(el("li","",t)));
 function docCSV(t){
   const rows=[];let r=[],o="",q=false;
@@ -191,6 +220,7 @@ function xem(p){
   const d=$("#ct"),o=el("div"),anh=oAnh(p);anh.onclick=null;
   const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu");
   o.append(el("h3","",[thuongHieu,p.co].filter(Boolean).join(" · ")||tenNgan(p.ten)||p.ma));
+  if(LOIICH[p.muc])o.append(el("div","loiich",LOIICH[p.muc]));
   const t=el("table","bangct");
   [["Mã hàng",p.ma],["Tên sản phẩm",tenNgan(p.ten)],["Phân loại",p.phanLoai],["Thương hiệu",thuongHieu],
    ["Đường kính",p.co],["Màu sắc",mau],
@@ -198,7 +228,7 @@ function xem(p){
    ["Quy cách đóng gói",layTT(p,"quy cách")||layTT(p,"đóng gói")],
    ["Ghi chú",layTT(p,"ghi chú")],["Giá buôn","LIÊN HỆ"]]
    .filter(x=>x[1]).forEach(x=>{const r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=x[1]});
-  const inbox=el("a","nut hong","💬 NHẮN ZALO");inbox.href="https://zalo.me/"+soZalo.replace(/\D/g,"");
+  const inbox=el("a","nut hong","💬 NHẮN ZALO: 0886735495");inbox.href="https://zalo.me/0886735495";
   const dong=el("button","nut","Đóng");dong.onclick=()=>d.close();
   o.append(t,inbox,dong);
   d.replaceChildren(anh,o);d.showModal();
@@ -210,6 +240,7 @@ function the(p){
   o.append(el("div","ma","Mã "+p.ma));
   o.append(el("div","",[thuongHieu,p.co].filter(Boolean).join(" · ")||tenNgan(p.ten)));
   if(mau)o.append(el("div","","Màu: "+mau+(tenNgan(p.ten)?" · "+tenNgan(p.ten):"")));
+  if(LOIICH[p.muc])o.append(el("div","loiich",LOIICH[p.muc]));
   o.append(el("div","giabuonnho","GIÁ BUÔN: LIÊN HỆ"));
   const b=el("button","xemct","Xem chi tiết");b.onclick=()=>xem(p);o.append(b);
   a.append(oAnh(p),o);return a;
@@ -228,6 +259,7 @@ function bang(list){
     const thuongHieu=layTT(dau,"thương hiệu"),dongGoi=layTT(dau,"đóng gói");
     if(thuongHieu)chu.append(el("div","","Thương hiệu: "+thuongHieu));
     if(dongGoi)chu.append(el("span","nhan","Đóng gói "+dongGoi));
+    chu.append(el("div","loiich",LOIICH["Mũi Khoan"]));
     chu.append(el("div","giabuonnho","GIÁ BUÔN: LIÊN HỆ"));
     tren.append(anh,chu);the.append(tren);
     dongTen.slice(1).forEach(t=>the.append(el("div","dongtt",t)));
