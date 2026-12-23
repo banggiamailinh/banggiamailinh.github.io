@@ -133,6 +133,7 @@ const LOIICHMUC={
  "Lưỡi Cắt Gỗ":"Cắt gỗ phẳng mịn, ít mẻ cạnh, hạn chế cháy lưỡi",
  "Đá Mài":"Mài nhanh, ăn phôi tốt, mài phẳng mịn, bền đá"};
 const MOTA_HAI_DAU="Chất liệu: Thép gió M43 chứa coban\nCông dụng: Khoan inox (không gỉ), sắt, nhôm, đồng, nhựa, gỗ. Thiết kế xoắn 2 đầu, dùng được cả 2 phía, mòn 1 đầu lật đầu còn lại dùng tiếp.\nLưu ý: Không khoan bê tông, đá, gạch men cứng.";
+const MOTA_D5_D6_D7="Chất liệu: Hợp kim TS2, thép cứng cao, eo thon chống va đập, đầu mũi chính xác không lệch.\nCông dụng: Bắn vít PH2, khớp chặt vặn không trượt, hút từ mạnh giữ chặt ốc vít không rơi. Bắn vít liên tục không gãy, dùng cho máy bắn vít, máy khoan pin.\nLưu ý: Chỉ dùng cho vít đầu PH2. Không dùng để khoan, không bắn vít sai đầu làm toét đầu vít và mòn đầu mũi.";
 const MOTA_D8_D9_D10="Chất liệu: Đầu hợp kim cứng, thân thép, chuôi lục giác chống trơn trượt. Thiết kế lệch tâm 4 lưỡi răng cưa.\nCông dụng: Khoan khô trực tiếp gạch đỏ, gạch bọt khí, gỗ, ống nhựa, bê tông. Khoan gạch men, gạch bóng kính, đá cẩm thạch, đá hoa cương, tấm sắt, tấm nhôm, tấm đồng, kính cần vừa thêm nước vừa khoan.\nLưu ý: Không khoan khô gạch men, gạch bóng kính, đá, kính. Vật liệu cứng phải thêm nước khi khoan, không dùng chế độ búa.";
 const MOTA_THUOC="Chất liệu: Dây thép carbon cao phủ nilon toàn bộ, chống trầy, chống mài mòn, chống gỉ, viền bo tù không cắt tay. Vỏ nhựa ABS cao cấp, cứng chắc, chịu rơi.\nCông dụng: Đo chiều dài trong xây dựng, cơ khí, mộc, nội thất. Vạch rõ nét, đo chính xác, dây thép dày khó gãy khó cong, tự thu lại nhanh, bấm 1 lần khóa chặt.\nLưu ý: Không kéo dây quá chiều dài tối đa của thước. Không thả dây thu lại quá mạnh, tránh va đập mạnh làm lệch vạch đo.";
 function loiIchKhoan(ten){
@@ -272,18 +273,20 @@ function bang(list){
     const dau=g[0];
     const dongTen=(dau.ten||"Mũi Khoan").split("\n").map(x=>x.trim()).filter(Boolean);
     const laHaiDau=chuan(dongTen[0]).includes("hai đầu")||g.some(p=>p.ma=="DL44");
+    const laD5=g.some(p=>["D5","D6","D7"].includes(p.ma));
     const laD8=g.some(p=>["D8","D9","D10"].includes(p.ma));
     const laThuoc=chuan(dongTen[0]).includes("thước")||g.some(p=>chuan(p.tt+" "+p.ten).includes("kunyu"));
     const the=el("div","thegioithieu"),tren=el("div","tren"),chu=el("div");
     const anh=el("img");anh.loading="lazy";anh.src="anh/"+encodeURIComponent(dau.ma)+".jpg";anh.alt=dongTen[0];
     anh.onerror=()=>anh.replaceWith("Chưa có ảnh chung");
     chu.append(el("h3","",tenNgan(dongTen[0])));
-    if(!laD8&&!laThuoc)chu.append(el("div","loiich",loiIchKhoan(dongTen[0])));
+    if(!laD5&&!laD8&&!laThuoc)chu.append(el("div","loiich",loiIchKhoan(dongTen[0])));
     const thuongHieu=layTT(dau,"thương hiệu"),dongGoi=layTT(dau,"đóng gói");
     if(thuongHieu)chu.append(el("div","","Thương hiệu: "+thuongHieu));
     if(dongGoi)chu.append(el("span","nhan","Đóng gói "+dongGoi));
     tren.append(anh,chu);the.append(tren);
-    if(laThuoc)themMoTa(the,MOTA_THUOC);
+    if(laD5)themMoTa(the,MOTA_D5_D6_D7);
+    else if(laThuoc)themMoTa(the,MOTA_THUOC);
     else if(laD8)themMoTa(the,MOTA_D8_D9_D10);
     else if(laHaiDau)themMoTa(the,MOTA_HAI_DAU);
     else themMoTa(the,...dongTen.slice(1));
