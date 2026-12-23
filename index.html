@@ -44,7 +44,7 @@ main{max-width:1100px;margin:auto;padding:0 12px 32px}
 .anh img{width:100%;height:100%;object-fit:contain}
 .ma{font-size:28px;font-weight:800;color:var(--dam)}
 .loiich{color:#3aa17e;font-weight:600;margin-top:4px}
-.giabuonnho{font-weight:700;color:#3aa17e;margin:6px 0}
+.gia{font-weight:800;font-size:19px;color:var(--dam);margin:6px 0}
 .xemct{padding:8px 20px;border:0;border-radius:99px;background:var(--hong);font:inherit;font-weight:700;cursor:pointer;color:var(--chu)}
 .cuon{overflow-x:auto;background:#fff;border-radius:14px;border:1px solid var(--vien)}
 table{border-collapse:collapse;width:100%;min-width:480px}
@@ -80,7 +80,7 @@ footer ul{list-style:none;padding:0}
 <header>
   <h1>MAI LINH - BẢNG GIÁ SỈ</h1>
   <p class="chuyen">Chuyên sỉ - lẻ mũi khoan, đá cắt, đá mài | Tuyển NPP - Đại lý | Hàng trực tiếp xưởng Trung</p>
-  <p class="giabuon">GIÁ BUÔN: LIÊN HỆ - Bấm vào ảnh từng mã để xem chi tiết</p>
+  <p class="giabuon">Bấm vào ảnh từng mã để xem chi tiết</p>
   <div class="lienhedau">
     <a href="tel:0356362356">📞 Hotline: 0356362356</a>
     <a href="https://zalo.me/0886735495">💬 Zalo: 0886735495</a>
@@ -134,7 +134,7 @@ const LOIICH={"Mũi Khoan":"Khoan ngọt, bền mũi, ít gãy",
  "Đá Mài":"Mài nhanh, ăn phôi tốt, bền đá"};
 const DAUMUC={
  "Lưỡi Cắt Gỗ":{nho:"CATALOG · LƯỠI CƯA GỖ HỢP KIM",tieuDe:"5. Lưỡi Cắt Gỗ - Lưỡi cưa gỗ hợp kim",
-  huongDan:"Bấm vào ảnh để xem phân loại, thương hiệu, màu sắc, đường kính, lỗ trục, độ dày lưỡi, số răng, quy cách đóng gói và ghi chú",
+  huongDan:"Bấm vào ảnh để xem phân loại, thương hiệu, màu sắc, đường kính, lỗ trục, độ dày lưỡi, số răng, giá sỉ, quy cách đóng gói và ghi chú",
   thongTin:[["Chất liệu","Răng hợp kim cứng"],["Phôi thép","Thép hợp kim nhập khẩu loại 75"],
    ["Xử lý","Tôi luyện ở nhiệt độ cao"],["Đặc điểm","Hạn chế bắn đạn, hạn chế cháy lưỡi khi cắt, loại chống đinh"],
    ["Công dụng","Cắt gỗ tự nhiên, ván ép, ván phủ bề mặt, ván nhiều lớp và các loại ván công nghiệp"],
@@ -184,7 +184,7 @@ function docBang(rows){
       if(!v||!h||laCotMa(h)||/^(stt|mục|tên|kích cỡ|đường kính|giá|link ảnh|hình ảnh|trạng thái|phân loại)/.test(h))return;
       const nhan=h=="thuộc tính"?"":h[0].toUpperCase()+h.slice(1)+": ";
       (/^(ghi chú|công dụng|quy cách)/.test(h)?dai:ngan).push(nhan+v)});
-    kq.push({ma,muc:tenMuc(lay("mục"))||lay("mục")||muc,phanLoai:phanLoaiCuoi,ten:lay("tên"),co:lay("kích cỡ","đường kính"),
+    kq.push({ma,muc:tenMuc(lay("mục"))||lay("mục")||muc,phanLoai:phanLoaiCuoi,ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ","giá"),
       tt:ngan.join("\n"),them:dai.join("\n"),anh:lay("link ảnh")||"anh/"+encodeURIComponent(ma)+".jpg"});
   }
   return kq;
@@ -205,6 +205,7 @@ async function tai(){
   if(sp.length){veLoc();ve();return}
   $("#bao").textContent="Chưa đọc được bảng giá. Kiểm tra link và quyền chia sẻ của trang tính.";
 }
+const gia=g=>/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(g)?Number(g.replace(/[.,]/g,"")).toLocaleString("vi-VN")+"đ":g||"Liên hệ";
 const layTT=(p,ten)=>{const d=(p.tt+"\n"+p.them).split("\n").find(x=>chuan(x).startsWith(ten));return d?d.split(":").slice(1).join(":").trim():""};
 function linkAnh(u){
   const m=u.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/);
@@ -226,7 +227,8 @@ function xem(p){
    ["Đường kính",p.co],["Màu sắc",mau],
    ...p.tt.split("\n").filter(x=>x&&!/^(thương hiệu|màu)/i.test(x)).map(x=>[x.split(":")[0],x.split(":").slice(1).join(":").trim()]),
    ["Quy cách đóng gói",layTT(p,"quy cách")||layTT(p,"đóng gói")],
-   ["Ghi chú",layTT(p,"ghi chú")],["Giá buôn","LIÊN HỆ"]]
+   ["Ghi chú",layTT(p,"ghi chú")],
+   ["Giá sỉ",gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"")]]
    .filter(x=>x[1]).forEach(x=>{const r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=x[1]});
   const inbox=el("a","nut hong","💬 NHẮN ZALO: 0886735495");inbox.href="https://zalo.me/0886735495";
   const dong=el("button","nut","Đóng");dong.onclick=()=>d.close();
@@ -241,7 +243,7 @@ function the(p){
   o.append(el("div","",[thuongHieu,p.co].filter(Boolean).join(" · ")||tenNgan(p.ten)));
   if(mau)o.append(el("div","","Màu: "+mau+(tenNgan(p.ten)?" · "+tenNgan(p.ten):"")));
   if(LOIICH[p.muc])o.append(el("div","loiich",LOIICH[p.muc]));
-  o.append(el("div","giabuonnho","GIÁ BUÔN: LIÊN HỆ"));
+  o.append(el("div","gia",gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"")));
   const b=el("button","xemct","Xem chi tiết");b.onclick=()=>xem(p);o.append(b);
   a.append(oAnh(p),o);return a;
 }
@@ -260,19 +262,19 @@ function bang(list){
     if(thuongHieu)chu.append(el("div","","Thương hiệu: "+thuongHieu));
     if(dongGoi)chu.append(el("span","nhan","Đóng gói "+dongGoi));
     chu.append(el("div","loiich",LOIICH["Mũi Khoan"]));
-    chu.append(el("div","giabuonnho","GIÁ BUÔN: LIÊN HỆ"));
     tren.append(anh,chu);the.append(tren);
     dongTen.slice(1).forEach(t=>the.append(el("div","dongtt",t)));
     const cotThem=[];
     g.forEach(p=>p.tt.split("\n").forEach(d=>{const ten=d.split(":")[0].trim();
       if(ten&&!/^(thương hiệu|đóng gói)$/i.test(ten)&&!cotThem.includes(ten))cotThem.push(ten)}));
     const cuon=el("div","cuon"),t=el("table"),h=t.insertRow();
-    ["STT","Mã hàng",...(g.some(p=>p.co)?["Kích cỡ"]:[]),...cotThem].forEach(x=>h.append(el("th","",x)));
+    ["STT","Mã hàng",...(g.some(p=>p.co)?["Kích cỡ"]:[]),...cotThem,"Giá sỉ / cái"].forEach(x=>h.append(el("th","",x)));
     g.forEach((p,i)=>{const r=t.insertRow();
       r.insertCell().textContent=i+1;
       r.insertCell().append(el("span","ma",p.ma));
       if(g.some(x=>x.co))r.insertCell().textContent=p.co;
-      cotThem.forEach(ten=>r.insertCell().textContent=layTT(p,chuan(ten)))});
+      cotThem.forEach(ten=>r.insertCell().textContent=layTT(p,chuan(ten)));
+      r.insertCell().textContent=gia(p.gia)+(gia(p.gia).endsWith("đ")?" / cái":"")});
     cuon.append(t);the.append(cuon);w.append(the);
   });
   return w;
@@ -293,7 +295,7 @@ function ve(){
     const dau=el("div","mucdau");
     dau.append(el("div","nho",rieng.nho||("CATALOG · "+chuan(m).toUpperCase())),
       el("h2","",(rieng.tieuDe||NHANMUC[MUC.indexOf(m)]||m)+"."),
-      el("p","",rieng.huongDan||"Bấm vào ảnh để xem mã hàng, thương hiệu, đường kính, màu sắc và quy cách đóng gói"));
+      el("p","",rieng.huongDan||"Bấm vào ảnh để xem mã hàng, thương hiệu, đường kính, màu sắc, quy cách đóng gói và giá sỉ"));
     ds.append(dau);
     if(rieng.thongTin){
       const hop=el("div","bangthongtin"),t=el("table","bangct");
