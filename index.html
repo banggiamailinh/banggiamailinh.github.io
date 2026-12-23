@@ -136,6 +136,7 @@ const LOIICHMUC={
  "Lưỡi Cắt Gỗ":"Cắt gỗ phẳng mịn, ít mẻ cạnh, hạn chế cháy lưỡi",
  "Đá Mài":"Mài nhanh, ăn phôi tốt, mài phẳng mịn, bền đá"};
 const MOTA_HAI_DAU="Chất liệu: Thép gió M43 chứa coban\nCông dụng: Khoan inox (không gỉ), sắt, nhôm, đồng, nhựa, gỗ. Thiết kế xoắn 2 đầu, dùng được cả 2 phía, mòn 1 đầu lật đầu còn lại dùng tiếp.\nLưu ý không sử dụng: Không khoan bê tông, đá, gạch men cứng.";
+const MOTA_D8_D9_D10="Chất liệu: Đầu hợp kim cứng, thân thép, chuôi lục giác chống trơn trượt. Thiết kế lệch tâm 4 lưỡi răng cưa.\nCông dụng: Khoan khô trực tiếp gạch đỏ, gạch bọt khí, gỗ, ống nhựa, bê tông. Khoan gạch men, gạch bóng kính, đá cẩm thạch, đá hoa cương, tấm sắt, tấm nhôm, tấm đồng, kính cần vừa thêm nước vừa khoan.\nLưu ý không sử dụng: Không khoan khô gạch men, gạch bóng kính, đá, kính. Vật liệu cứng phải thêm nước khi khoan, không dùng chế độ búa.";
 function loiIchKhoan(ten){
   const t=chuan(ten);
   if(t.includes("hai đầu"))return "Khoan ngọt, bền mũi, ít gãy - Gãy 1 đầu lật đầu kia khoan tiếp";
@@ -273,16 +274,18 @@ function bang(list){
     const dau=g[0];
     const dongTen=(dau.ten||"Mũi Khoan").split("\n").map(x=>x.trim()).filter(Boolean);
     const laHaiDau=chuan(dongTen[0]).includes("hai đầu")||g.some(p=>p.ma=="DL44");
+    const laD8=g.some(p=>["D8","D9","D10"].includes(p.ma));
     const the=el("div","thegioithieu"),tren=el("div","tren"),chu=el("div");
     const anh=el("img");anh.loading="lazy";anh.src="anh/"+encodeURIComponent(dau.ma)+".jpg";anh.alt=dongTen[0];
     anh.onerror=()=>anh.replaceWith("Chưa có ảnh chung");
     chu.append(el("h3","",tenNgan(dongTen[0])));
-    chu.append(el("div","loiich",loiIchKhoan(dongTen[0])));
+    if(!laD8)chu.append(el("div","loiich",loiIchKhoan(dongTen[0])));
     const thuongHieu=layTT(dau,"thương hiệu"),dongGoi=layTT(dau,"đóng gói");
     if(thuongHieu)chu.append(el("div","","Thương hiệu: "+thuongHieu));
     if(dongGoi)chu.append(el("span","nhan","Đóng gói "+dongGoi));
     tren.append(anh,chu);the.append(tren);
-    if(laHaiDau)themMoTa(the,MOTA_HAI_DAU);
+    if(laD8)themMoTa(the,MOTA_D8_D9_D10);
+    else if(laHaiDau)themMoTa(the,MOTA_HAI_DAU);
     else themMoTa(the,...dongTen.slice(1));
     const cotThem=[];
     g.forEach(p=>p.tt.split("\n").forEach(d=>{const ten=d.split(":")[0].trim();
