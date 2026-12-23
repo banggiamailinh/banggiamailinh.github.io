@@ -56,7 +56,8 @@ th{background:var(--mintnhat)}
 .thegioithieu img{width:min(320px,100%);aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--vien);border-radius:14px;padding:8px}
 .thegioithieu h3{font-size:clamp(24px,5vw,36px);color:var(--dam);margin:0}
 .nhan{display:inline-block;background:#fff;border:1px solid var(--vien);border-radius:99px;padding:4px 12px;margin:6px 6px 0 0;font-size:14px}
-.dongtt{border-top:1px solid var(--vien);padding:10px 2px;margin-top:10px;white-space:pre-line}
+.dongtt{border-top:1px solid var(--vien);padding:10px 2px;margin-top:0;white-space:pre-line}
+.mota{margin-top:10px}
 dialog{border:0;border-radius:18px;padding:0;width:min(94vw,560px);background:#fff;color:var(--chu)}
 dialog::backdrop{background:#0008}
 dialog .anh{aspect-ratio:1}
@@ -155,6 +156,12 @@ const DAUMUC={
 const $=s=>document.querySelector(s);
 const chuan=s=>(s||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function themMoTa(cha,...cacDong){
+  const hop=el("div","mota");
+  cacDong.flatMap(t=>String(t).split("\n")).map(t=>t.trim()).filter(Boolean)
+    .forEach(t=>hop.append(el("div","dongtt",t)));
+  if(hop.children.length)cha.append(hop);
+}
 let sp=[],chon="Tất cả";
 CAI_DAT.chinhSachSi.forEach(t=>$("#cs").append(el("li","",t)));
 function docCSV(t){
@@ -275,8 +282,8 @@ function bang(list){
     if(thuongHieu)chu.append(el("div","","Thương hiệu: "+thuongHieu));
     if(dongGoi)chu.append(el("span","nhan","Đóng gói "+dongGoi));
     tren.append(anh,chu);the.append(tren);
-    if(laHaiDau)the.append(el("div","dongtt",MOTA_HAI_DAU));
-    else dongTen.slice(1).forEach(t=>the.append(el("div","dongtt",t)));
+    if(laHaiDau)themMoTa(the,MOTA_HAI_DAU);
+    else themMoTa(the,...dongTen.slice(1));
     const cotThem=[];
     g.forEach(p=>p.tt.split("\n").forEach(d=>{const ten=d.split(":")[0].trim();
       if(ten&&!/^(thương hiệu|đóng gói)$/i.test(ten)&&!cotThem.includes(ten))cotThem.push(ten)}));
@@ -312,9 +319,9 @@ function ve(){
     dau.append(el("p","",rieng.huongDan||"Bấm vào ảnh để xem mã hàng, kích cỡ, màu, thương hiệu, quy cách đóng gói và giá sỉ"));
     ds.append(dau);
     if(rieng.thongTin){
-      const hop=el("div","bangthongtin"),t=el("table","bangct");
-      rieng.thongTin.forEach(x=>{const r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=x[1]});
-      hop.append(t);ds.append(hop);
+      const hop=el("div","thegioithieu");
+      themMoTa(hop,...rieng.thongTin.map(x=>x[0]+": "+x[1]));
+      ds.append(hop);
     }
     if(chuan(m)==chuan("Mũi Khoan")){ds.append(bang(l));return}
     if(chuan(m)==chuan("Đá Mài")){
