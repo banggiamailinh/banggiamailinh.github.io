@@ -35,8 +35,6 @@ main{max-width:1100px;margin:auto;padding:0 12px 32px}
 .mucdau p{margin:0;color:#6b565e}
 .mucdau .loiichmuc{color:#3aa17e;font-weight:700;font-size:18px;margin-top:6px}
 .daumucnho{font-size:24px;color:#3aa17e;margin:22px 0 10px;text-transform:uppercase}
-.bangthongtin{background:#fff;border:1px solid var(--vien);border-radius:16px;overflow:hidden;margin-bottom:14px}
-.bangthongtin table{width:100%;min-width:0}
 .luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 @media(max-width:560px){.luoi{grid-template-columns:1fr 1fr}}
 .sp{background:#fff;border:1px solid var(--vien);border-radius:18px;overflow:hidden}
@@ -129,18 +127,17 @@ const NHANMUC=["1. Mũi Khoan","2. Đá Cắt Kim Loại","3. Lưỡi Cắt Gạ
 const NHOMLOC=[["Tất cả",MUC],["Mũi khoan",["Mũi Khoan"]],
  ["Đá cắt",["Đá Cắt Kim Loại","Lưỡi Cắt Gạch","Lưỡi Cắt Tường","Lưỡi Cắt Gỗ"]],["Đá mài",["Đá Mài"]]];
 const LOIICHMUC={
- "Mũi Khoan":"Khoan ngọt, bền mũi, ít gãy",
  "Đá Cắt Kim Loại":"Cắt bén, cực ít hao, cắt ngọt, an toàn",
  "Lưỡi Cắt Gạch":"Cắt gạch, bê tông ngọt, ít mẻ gạch, đường cắt mịn",
  "Lưỡi Cắt Tường":"Cắt tường, rãnh điện nước nhanh, ít bụi, bền lưỡi",
  "Lưỡi Cắt Gỗ":"Cắt gỗ phẳng mịn, ít mẻ cạnh, hạn chế cháy lưỡi",
  "Đá Mài":"Mài nhanh, ăn phôi tốt, mài phẳng mịn, bền đá"};
-const MOTA_HAI_DAU="Chất liệu: Thép gió M43 chứa coban\nCông dụng: Khoan inox (không gỉ), sắt, nhôm, đồng, nhựa, gỗ. Thiết kế xoắn 2 đầu, dùng được cả 2 phía, mòn 1 đầu lật đầu còn lại dùng tiếp.\nLưu ý không sử dụng: Không khoan bê tông, đá, gạch men cứng.";
-const MOTA_D8_D9_D10="Chất liệu: Đầu hợp kim cứng, thân thép, chuôi lục giác chống trơn trượt. Thiết kế lệch tâm 4 lưỡi răng cưa.\nCông dụng: Khoan khô trực tiếp gạch đỏ, gạch bọt khí, gỗ, ống nhựa, bê tông. Khoan gạch men, gạch bóng kính, đá cẩm thạch, đá hoa cương, tấm sắt, tấm nhôm, tấm đồng, kính cần vừa thêm nước vừa khoan.\nLưu ý không sử dụng: Không khoan khô gạch men, gạch bóng kính, đá, kính. Vật liệu cứng phải thêm nước khi khoan, không dùng chế độ búa.";
+const MOTA_HAI_DAU="Chất liệu: Thép gió M43 chứa coban\nCông dụng: Khoan inox (không gỉ), sắt, nhôm, đồng, nhựa, gỗ. Thiết kế xoắn 2 đầu, dùng được cả 2 phía, mòn 1 đầu lật đầu còn lại dùng tiếp.\nLưu ý: Không khoan bê tông, đá, gạch men cứng.";
+const MOTA_D8_D9_D10="Chất liệu: Đầu hợp kim cứng, thân thép, chuôi lục giác chống trơn trượt. Thiết kế lệch tâm 4 lưỡi răng cưa.\nCông dụng: Khoan khô trực tiếp gạch đỏ, gạch bọt khí, gỗ, ống nhựa, bê tông. Khoan gạch men, gạch bóng kính, đá cẩm thạch, đá hoa cương, tấm sắt, tấm nhôm, tấm đồng, kính cần vừa thêm nước vừa khoan.\nLưu ý: Không khoan khô gạch men, gạch bóng kính, đá, kính. Vật liệu cứng phải thêm nước khi khoan, không dùng chế độ búa.";
+const MOTA_THUOC="Chất liệu: Dây thép carbon cao phủ nilon toàn bộ, chống trầy, chống mài mòn, chống gỉ, viền bo tù không cắt tay. Vỏ nhựa ABS cao cấp, cứng chắc, chịu rơi.\nCông dụng: Đo chiều dài trong xây dựng, cơ khí, mộc, nội thất. Vạch rõ nét, đo chính xác, dây thép dày khó gãy khó cong, tự thu lại nhanh, bấm 1 lần khóa chặt.\nLưu ý: Không kéo dây quá chiều dài tối đa của thước. Không thả dây thu lại quá mạnh, tránh va đập mạnh làm lệch vạch đo.";
 function loiIchKhoan(ten){
   const t=chuan(ten);
   if(t.includes("hai đầu"))return "Khoan ngọt, bền mũi, ít gãy - Gãy 1 đầu lật đầu kia khoan tiếp";
-  if(t.includes("thước"))return "Kéo mượt, số rõ nét, vỏ chắc tay, ít gãy thước";
   if(t.includes("bê tông")||t.includes("betong"))return "Khoan bê tông ngọt, đầu hợp kim cứng, ít mòn mũi";
   if(t.includes("gỗ"))return "Khoan gỗ ngọt, lỗ khoan mịn, ít xơ gỗ";
   if(t.includes("kính")||t.includes("gạch"))return "Khoan gạch, kính ngọt, ít nứt vỡ bề mặt";
@@ -159,7 +156,8 @@ const chuan=s=>(s||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase()
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function themMoTa(cha,...cacDong){
   const hop=el("div","mota");
-  cacDong.flatMap(t=>String(t).split("\n")).map(t=>t.trim()).filter(Boolean)
+  cacDong.flatMap(t=>String(t).replace(/Lưu ý không sử dụng:/gi,"Lưu ý:").split("\n"))
+    .map(t=>t.trim()).filter(Boolean)
     .forEach(t=>hop.append(el("div","dongtt",t)));
   if(hop.children.length)cha.append(hop);
 }
@@ -275,16 +273,18 @@ function bang(list){
     const dongTen=(dau.ten||"Mũi Khoan").split("\n").map(x=>x.trim()).filter(Boolean);
     const laHaiDau=chuan(dongTen[0]).includes("hai đầu")||g.some(p=>p.ma=="DL44");
     const laD8=g.some(p=>["D8","D9","D10"].includes(p.ma));
+    const laThuoc=chuan(dongTen[0]).includes("thước")||g.some(p=>chuan(p.tt+" "+p.ten).includes("kunyu"));
     const the=el("div","thegioithieu"),tren=el("div","tren"),chu=el("div");
     const anh=el("img");anh.loading="lazy";anh.src="anh/"+encodeURIComponent(dau.ma)+".jpg";anh.alt=dongTen[0];
     anh.onerror=()=>anh.replaceWith("Chưa có ảnh chung");
     chu.append(el("h3","",tenNgan(dongTen[0])));
-    if(!laD8)chu.append(el("div","loiich",loiIchKhoan(dongTen[0])));
+    if(!laD8&&!laThuoc)chu.append(el("div","loiich",loiIchKhoan(dongTen[0])));
     const thuongHieu=layTT(dau,"thương hiệu"),dongGoi=layTT(dau,"đóng gói");
     if(thuongHieu)chu.append(el("div","","Thương hiệu: "+thuongHieu));
     if(dongGoi)chu.append(el("span","nhan","Đóng gói "+dongGoi));
     tren.append(anh,chu);the.append(tren);
-    if(laD8)themMoTa(the,MOTA_D8_D9_D10);
+    if(laThuoc)themMoTa(the,MOTA_THUOC);
+    else if(laD8)themMoTa(the,MOTA_D8_D9_D10);
     else if(laHaiDau)themMoTa(the,MOTA_HAI_DAU);
     else themMoTa(the,...dongTen.slice(1));
     const cotThem=[];
@@ -318,7 +318,7 @@ function ve(){
     const dau=el("div","mucdau");
     dau.append(el("div","nho",rieng.nho||("CATALOG · "+chuan(m).toUpperCase())),
       el("h2","",(rieng.tieuDe||NHANMUC[MUC.indexOf(m)]||m)+"."));
-    if(LOIICHMUC[m]&&m!="Mũi Khoan")dau.append(el("p","loiichmuc",LOIICHMUC[m]));
+    if(LOIICHMUC[m])dau.append(el("p","loiichmuc",LOIICHMUC[m]));
     dau.append(el("p","",rieng.huongDan||"Bấm vào ảnh để xem mã hàng, kích cỡ, màu, thương hiệu, quy cách đóng gói và giá sỉ"));
     ds.append(dau);
     if(rieng.thongTin){
