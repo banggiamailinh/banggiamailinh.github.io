@@ -4,9 +4,5 @@ const CAI_DAT = {
   hotline: "0900000000",
   zalo: "0900000000",
   diaChi: "Điền địa chỉ của bạn",
-  chinhSachSi: [
-    "Điền điều kiện lấy giá sỉ",
-    "Điền chính sách đổi trả",
-    "Điền cách thanh toán"
-  ]
+  chinhSachSi: []
 };
