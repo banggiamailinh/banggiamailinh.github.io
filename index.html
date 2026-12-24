@@ -148,7 +148,7 @@ const DAUMUC={
  "Lưỡi Cắt Gỗ":{nho:"CATALOG · LƯỠI CƯA GỖ HỢP KIM",tieuDe:"5. Lưỡi Cắt Gỗ - Lưỡi cưa gỗ hợp kim",
   huongDan:"Bấm vào ảnh để xem phân loại, thương hiệu, màu sắc, đường kính, lỗ trục, độ dày lưỡi, số răng, giá sỉ, quy cách đóng gói và ghi chú",
   thongTin:[["Chất liệu","Răng hợp kim cứng"],["Phôi thép","Thép hợp kim nhập khẩu loại 75"],
-   ["Xử lý","Tôi luyện ở nhiệt độ cao"],["Đặc điểm","Hạn chế bắn đạn, hạn chế cháy lưỡi khi cắt, loại chống đinh"],
+   ["Xử lý","Tôi luyện ở nhiệt độ cao"],["Đặc điểm","Hạn chế biến dạng, hạn chế cháy lưỡi khi cắt, loại chống đinh"],
    ["Công dụng","Cắt gỗ tự nhiên, ván ép, ván phủ bề mặt, ván nhiều lớp và các loại ván công nghiệp"],
    ["Hiệu quả cắt","Đường cắt phẳng mịn, hạn chế mẻ cạnh, cắt ổn định"]]}
 };
@@ -198,13 +198,14 @@ function docBang(rows){
     const st=dau.indexOf("trạng thái");
     if(!ma||chuan(r[st>=0?st:cotTT])!="chốt")continue;
     if(lay("phân loại"))phanLoaiCuoi=lay("phân loại");
-    const ngan=[],dai=[];
+    const ngan=[],dai=[],cot={};
     dau.forEach((h,i)=>{const v=(r[i]||"").trim();
       if(!v||!h||laCotMa(h)||/^(stt|mục|tên|kích cỡ|đường kính|giá|link ảnh|hình ảnh|trạng thái|phân loại)/.test(h))return;
+      cot[h]=v;
       const nhan=h=="thuộc tính"?"":h[0].toUpperCase()+h.slice(1)+": ";
       (/^(ghi chú|công dụng|quy cách)/.test(h)?dai:ngan).push(nhan+v)});
     kq.push({ma,muc:tenMuc(lay("mục"))||lay("mục")||muc,phanLoai:phanLoaiCuoi,ten:lay("tên"),co:lay("kích cỡ","đường kính"),gia:lay("giá sỉ","giá"),
-      tt:ngan.join("\n"),them:dai.join("\n"),anh:lay("link ảnh")||"anh/"+encodeURIComponent(ma)+".jpg"});
+      tt:ngan.join("\n"),them:dai.join("\n"),cot,anh:lay("link ảnh")||"anh/"+encodeURIComponent(ma)+".jpg"});
   }
   return kq;
 }
@@ -225,7 +226,8 @@ async function tai(){
   $("#bao").textContent="Chưa đọc được bảng giá. Kiểm tra link và quyền chia sẻ của trang tính.";
 }
 const gia=g=>/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(g)?Number(g.replace(/[.,]/g,"")).toLocaleString("vi-VN")+"đ":g||"Liên hệ";
-const layTT=(p,ten)=>{const d=(p.tt+"\n"+p.them).split("\n").find(x=>chuan(x).startsWith(ten));return d?d.split(":").slice(1).join(":").trim():""};
+const layTT=(p,ten)=>{const c=Object.keys(p.cot).find(h=>h.startsWith(ten));if(c)return p.cot[c];
+  const d=(p.tt+"\n"+p.them).split("\n").find(x=>chuan(x).startsWith(ten));return d?d.split(":").slice(1).join(":").trim():""};
 function linkAnh(u){
   const m=u.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/);
   return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w900":u;
@@ -244,6 +246,7 @@ function xem(p){
   [["Mã hàng",p.ma],["Kích cỡ",p.co],["Màu",mau],["Thương hiệu",thuongHieu],
    ...p.tt.split("\n").filter(x=>x&&!/^(thương hiệu|màu|đóng gói)/i.test(x)).map(x=>[x.split(":")[0],x.split(":").slice(1).join(":").trim()]),
    ["Quy cách đóng gói",layTT(p,"quy cách")||layTT(p,"đóng gói")],
+   ["Công dụng",layTT(p,"công dụng")],
    ["Ghi chú",layTT(p,"ghi chú")],
    ["Giá sỉ",gia(p.gia)+(gia(p.gia).endsWith("đ")?"/cái":"")]]
    .filter(x=>x[1]).forEach(x=>{const r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=x[1]});
@@ -260,7 +263,7 @@ function the(p){
   if(p.co)o.append(el("div","",p.co));
   if(mau)o.append(el("div","","Màu: "+mau));
   if(thuongHieu)o.append(el("div","","Thương hiệu: "+thuongHieu));
-  if(dongGoi)o.append(el("div","","Đóng gói: "+dongGoi));
+  if(dongGoi)o.append(el("div","","Đóng gói: "+dongGoi.split("\n").map(x=>x.trim()).filter(Boolean).join(", ")));
   o.append(el("div","gia",gia(p.gia)+(gia(p.gia).endsWith("đ")?"/cái":"")));
   const b=el("button","xemct","Xem chi tiết");b.onclick=()=>xem(p);o.append(b);
   a.append(oAnh(p),o);return a;
