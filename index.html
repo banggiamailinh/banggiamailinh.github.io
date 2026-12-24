@@ -145,6 +145,21 @@ function loiIchKhoan(ten){
   if(t.includes("kính")||t.includes("gạch"))return "Khoan gạch, kính ngọt, ít nứt vỡ bề mặt";
   return "Khoan ngọt, bền mũi, ít gãy";
 }
+// Tên loại hiện trên web và phần giới thiệu, theo cột "Phân loại" trong trang tính
+const LOAIMAI={
+ "đá mài":{ten:"Đá mài kim loại",thongTin:[
+   ["Chất liệu","Hạt mài oxit nhôm, keo nhựa chịu nhiệt, có lưới sợi thủy tinh gia cường chống vỡ."],
+   ["Công dụng","Mài sắt, thép, inox. Mài mối hàn, mài ba via, mài vát mép, mài phá phôi. Ăn phôi nhanh, bền đá."],
+   ["Lưu ý","Chỉ dùng để mài, không dùng để cắt. Không mài gạch, đá, bê tông, gỗ. Nghiêng đá khoảng 15 đến 30 độ khi mài, không ép mạnh. Không dùng đá bị nứt, mẻ, ẩm. Không vượt tốc độ ghi trên đá, luôn có chắn bảo vệ và đeo kính."]]},
+ "đá mài lá nhám":{ten:"Đá mài lá nhám",thongTin:[
+   ["Chất liệu","Nhiều lá vải nhám xếp chồng lên nhau, dán trên đế cứng."],
+   ["Công dụng","Mài và đánh bóng thô sắt, thép, inox. Làm phẳng mối hàn, tẩy gỉ, tẩy sơn. Bề mặt mịn hơn đá mài thường, mài êm tay. Chọn độ nhám: 40# mài phá nhanh, 60# mài vừa, 80# mài mịn."],
+   ["Lưu ý","Không dùng để cắt, không mài gạch, đá, bê tông. Đặt lá nhám hơi nghiêng, lướt đều tay, không ép mạnh để tránh cháy lá nhám và cháy bề mặt. Thay khi lá nhám đã mòn. Không vượt tốc độ ghi trên đá, đeo kính và khẩu trang."]]},
+ "lưỡi mài":{ten:"Đá mài bê tông",thongTin:[
+   ["Chất liệu","Thân thép dạng chén, có lỗ thoát bụi, răng hợp kim chứa hạt kim cương nhân tạo."],
+   ["Công dụng","Mài phẳng sàn, tường bê tông, mài gờ và chỗ lồi, mài đá, mài lớp vữa xi măng trước khi sơn hoặc ốp lát."],
+   ["Lưu ý","Không mài sắt, inox, gỗ. Lắp đúng cỡ lỗ trục, siết chặt trước khi chạy. Để mặt mài áp phẳng, di chuyển đều tay, không ép mạnh. Mài khô thì nghỉ giữa chừng cho nguội, nên hút bụi, đeo kính và khẩu trang."]]}
+};
 const DAUMUC={
  "Đá Cắt Kim Loại":{thongTin:[
    ["Chất liệu","Hạt mài oxit nhôm, keo nhựa chịu nhiệt, có lưới sợi thủy tinh gia cường chống vỡ."],
@@ -348,7 +363,13 @@ function ve(){
     if(chuan(m)==chuan("Mũi Khoan")){ds.append(bang(l));return}
     if(chuan(m)==chuan("Đá Mài")){
       [...new Set(l.map(p=>p.phanLoai||"Khác"))].forEach(tenLoai=>{
-        ds.append(el("h3","daumucnho",tenLoai));
+        const loai=LOAIMAI[chuan(tenLoai)]||{ten:tenLoai};
+        ds.append(el("h3","daumucnho",loai.ten));
+        if(loai.thongTin){
+          const hop=el("div","thegioithieu");
+          themMoTa(hop,...loai.thongTin.map(x=>x[0]+": "+x[1]));
+          ds.append(hop);
+        }
         const luoi=el("div","luoi");
         luoi.append(...l.filter(p=>(p.phanLoai||"Khác")==tenLoai).map(the));
         ds.append(luoi);
