@@ -270,12 +270,11 @@ function xem(p){
 $("#ct").addEventListener("click",e=>{if(e.target===$("#ct"))$("#ct").close()});
 function the(p){
   const a=el("article","sp"),o=el("div");
-  const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu"),dongGoi=layTT(p,"quy cách")||layTT(p,"đóng gói");
+  const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu");
   o.append(el("div","ma","Mã "+p.ma));
   if(p.co)o.append(el("div","",p.co));
   if(mau)o.append(el("div","","Màu: "+mau));
   if(thuongHieu)o.append(el("div","","Thương hiệu: "+thuongHieu));
-  if(dongGoi)o.append(el("div","","Đóng gói: "+dongGoi.split("\n").map(x=>x.trim()).filter(Boolean).join(", ")));
   o.append(el("div","gia",gia(p.gia)+(gia(p.gia).endsWith("đ")?"/cái":"")));
   const b=el("button","xemct","Xem chi tiết");b.onclick=()=>xem(p);o.append(b);
   a.append(oAnh(p),o);return a;
