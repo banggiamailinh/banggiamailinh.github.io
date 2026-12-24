@@ -61,6 +61,7 @@ dialog::backdrop{background:#0008}
 dialog .anh{aspect-ratio:1}
 dialog>div{padding:6px 18px 18px;text-align:center}
 dialog h3{color:var(--dam);font-size:26px;margin:6px 0}
+.thuonghieu{white-space:pre-line}
 .bangct{width:100%;min-width:0;margin:10px 0}
 .bangct td:first-child{font-weight:700;width:42%;background:var(--hongnhat)}
 .nut{display:inline-block;margin:8px 4px 0;padding:10px 18px;border-radius:99px;background:#fff;border:1px solid var(--vien);color:var(--chu);text-decoration:none;font-weight:700;cursor:pointer;font:inherit}
@@ -240,6 +241,7 @@ async function tai(){
 const gia=g=>/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(g)?Number(g.replace(/[.,]/g,"")).toLocaleString("vi-VN")+"đ":g||"Liên hệ";
 const layTT=(p,ten)=>{const c=Object.keys(p.cot).find(h=>h.startsWith(ten));if(c)return p.cot[c];
   const d=(p.tt+"\n"+p.them).split("\n").find(x=>chuan(x).startsWith(ten));return d?d.split(":").slice(1).join(":").trim():""};
+const xuongNgoac=t=>t.replace(/\s*\(\s*/g,"\n(");
 function linkAnh(u){
   const m=u.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/);
   return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w900":u;
@@ -252,7 +254,7 @@ function oAnh(p){
 }
 function xem(p){
   const d=$("#ct"),o=el("div"),anh=oAnh(p);anh.onclick=null;
-  const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu");
+  const thuongHieu=xuongNgoac(layTT(p,"thương hiệu")),mau=layTT(p,"màu");
   o.append(el("h3","","Mã "+p.ma+(p.co?" - "+p.co:"")));
   const t=el("table","bangct");
   [["Mã hàng",p.ma],["Kích cỡ",p.co],["Màu",mau],["Thương hiệu",thuongHieu],
@@ -270,11 +272,11 @@ function xem(p){
 $("#ct").addEventListener("click",e=>{if(e.target===$("#ct"))$("#ct").close()});
 function the(p){
   const a=el("article","sp"),o=el("div");
-  const thuongHieu=layTT(p,"thương hiệu"),mau=layTT(p,"màu");
+  const thuongHieu=xuongNgoac(layTT(p,"thương hiệu")),mau=layTT(p,"màu");
   o.append(el("div","ma","Mã "+p.ma));
   if(p.co)o.append(el("div","",p.co));
   if(mau)o.append(el("div","","Màu: "+mau));
-  if(thuongHieu)o.append(el("div","","Thương hiệu: "+thuongHieu));
+  if(thuongHieu)o.append(el("div","thuonghieu","Thương hiệu: "+thuongHieu));
   o.append(el("div","gia",gia(p.gia)+(gia(p.gia).endsWith("đ")?"/cái":"")));
   const b=el("button","xemct","Xem chi tiết");b.onclick=()=>xem(p);o.append(b);
   a.append(oAnh(p),o);return a;
